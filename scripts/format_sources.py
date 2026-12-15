@@ -9,7 +9,7 @@ import os
 
 def main():
     root = Path(__file__).resolve().parents[1]
-    formatter = os.environ.get("CLANG_FORMAT", "clang-format-14")
+    formatter = os.environ.get("CLANG_FORMAT", "clang-format-18")
     probe = subprocess.run([formatter, "--style=file", "--dump-config"],
                            cwd=root, text=True, capture_output=True)
     style = "file"

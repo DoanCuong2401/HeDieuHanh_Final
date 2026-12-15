@@ -207,7 +207,8 @@ check-qemu-version:
 	fi
 
 .PHONY: fmt
+CLANG_FORMAT ?= clang-format-18
 fmt:
-	python3 scripts/format_sources.py $(wildcard kernel/*.[ch] user/*.[ch] mkfs/*.c)
+	CLANG_FORMAT="$(CLANG_FORMAT)" python3 scripts/format_sources.py $(wildcard kernel/*.[ch] user/*.[ch] mkfs/*.c)
 
 include fuzzer/runner.mk

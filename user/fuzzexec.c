@@ -55,7 +55,8 @@ valid_scenario(uint count, uint size)
   return offset == size;
 }
 
-static void __attribute__((noreturn)) finish(int status)
+static void __attribute__((noreturn))
+finish(int status)
 {
   printf("\nFUZZ_DONE status=%d\n", status);
   exit(status);
