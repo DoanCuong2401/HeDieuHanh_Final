@@ -41,6 +41,24 @@ _PC = re.compile(
 _PROMPT = re.compile(rb"(?:^|[\r\n])\$ $")
 
 
+def positive_timeout(value: object, name: str = "timeout") -> float:
+    if type(value) not in (int, float):
+        raise ValueError(f"{name} must be finite and positive")
+    try:
+        converted = float(value)
+    except OverflowError as error:
+        raise ValueError(f"{name} must be finite and positive") from error
+    if not math.isfinite(converted) or converted <= 0:
+        raise ValueError(f"{name} must be finite and positive")
+    return converted
+
+
+def executable_name(value: object) -> str:
+    if not isinstance(value, str) or not value or "\0" in value:
+        raise ValueError("executable must be a non-empty string without NUL")
+    return value
+
+
 @dataclass
 class QemuResult:
     stdout: str
@@ -65,6 +83,7 @@ def run_qemu(
     disk_image: str | Path = "fs.img",
     cpus: int = 1,
     stop_pattern: bytes | None = None,
+    on_output=None,
 ) -> QemuResult:
     """Send newline-separated shell commands, waiting for each shell prompt.
 
@@ -77,26 +96,47 @@ def run_qemu(
     Launch errors (e.g. missing QEMU) raise OSError; invalid options raise
     ValueError. No host shell is used.
     """
-    if not math.isfinite(timeout) or timeout <= 0:
-        raise ValueError("timeout must be finite and positive")
-    if not math.isfinite(shutdown_timeout) or shutdown_timeout <= 0:
-        raise ValueError("shutdown_timeout must be finite and positive")
-    if not isinstance(cpus, int) or cpus < 1:
-        raise ValueError("cpus must be a positive integer")
+    timeout = positive_timeout(timeout)
+    if on_output is not None and not callable(on_output):
+        raise ValueError("on_output must be callable")
+    shutdown_timeout = positive_timeout(shutdown_timeout, "shutdown_timeout")
+    executable_name(qemu_binary)
+    if type(cpus) is not int or not 1 <= cpus <= 8:
+        raise ValueError("cpus must be an integer within [1, 8] (xv6 NCPU)")
+    if not isinstance(commands, (str, Sequence)) or isinstance(commands, (bytes, bytearray)):
+        raise ValueError("commands must be a string or ordered sequence of strings")
+    if isinstance(commands, str) and any(
+        (ord(char) < 32 and char != "\n") or ord(char) == 127 for char in commands
+    ):
+        raise ValueError("only newline may separate commands")
     lines = commands.splitlines() if isinstance(commands, str) else list(commands)
     payloads = []
-    stop_regex = re.compile(stop_pattern) if stop_pattern is not None else None
+    if stop_pattern is not None and (not isinstance(stop_pattern, bytes) or not stop_pattern):
+        raise ValueError("stop_pattern must be non-empty bytes")
+    try:
+        stop_regex = re.compile(stop_pattern) if stop_pattern is not None else None
+    except re.error as error:
+        raise ValueError("invalid stop_pattern regex") from error
     for line in lines:
         if not isinstance(line, str):
             raise ValueError("each command must be a string")
         if any(ord(char) < 32 or ord(char) == 127 for char in line):
             raise ValueError("commands must be single lines without control characters")
-        payload = line.encode("utf-8") + b"\n"
+        try:
+            payload = line.encode("utf-8") + b"\n"
+        except UnicodeEncodeError as error:
+            raise ValueError("commands must be valid UTF-8") from error
         if len(payload) > 127:
             raise ValueError("command plus newline must not exceed 127 UTF-8 bytes")
         payloads.append(payload)
 
-    root = Path(cwd) if cwd is not None else Path(__file__).resolve().parents[1]
+    try:
+        root = Path(cwd) if cwd is not None else Path(__file__).resolve().parents[1]
+        kernel, disk_image = Path(kernel), Path(disk_image)
+        if any("\0" in str(path) for path in (root, kernel, disk_image)):
+            raise ValueError("paths must not contain NUL")
+    except TypeError as error:
+        raise ValueError("cwd, kernel and disk_image must be paths") from error
     argv = [
         qemu_binary, "-machine", "virt", "-bios", "none",
         "-kernel", str(kernel), "-m", "128M", "-smp", str(cpus),
@@ -130,6 +170,8 @@ def run_qemu(
                     if not chunk:
                         break
                     output.extend(chunk)
+                    if on_output is not None:
+                        on_output(chunk.decode("utf-8", errors="replace"))
                     if next_command and stop_regex is not None and stop_regex.search(output):
                         try:
                             process.stdin.write(b"\x01x")
@@ -171,8 +213,13 @@ def main() -> None:
     parser.add_argument("--timeout", type=float, default=30.0)
     parser.add_argument("--cwd", type=Path)
     options = parser.parse_args()
-    result = run_qemu(options.commands, cwd=options.cwd, timeout=options.timeout)
+    try:
+        result = run_qemu(options.commands, cwd=options.cwd, timeout=options.timeout)
+    except (ValueError, OSError) as error:
+        parser.exit(2, f"QEMU launch/configuration failed: {error}\n")
     print(json.dumps(asdict(result), ensure_ascii=False, indent=2))
+    if result.timed_out or result.exit_code != 0:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

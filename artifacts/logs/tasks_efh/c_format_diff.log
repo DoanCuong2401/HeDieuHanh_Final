@@ -1,0 +1,64 @@
+diff --git a/kernel/file.h b/kernel/file.h
+index 03ea70e..c107c8f 100644
+--- a/kernel/file.h
++++ b/kernel/file.h
+@@ -10,7 +10,7 @@ struct file {
+ };
+ 
+ #define major(dev)  ((dev) >> 16 & 0xFFFF)
+-#define minor(dev)  ((dev) & 0xFFFF)
++#define minor(dev)  ((dev)&0xFFFF)
+ #define mkdev(m, n) ((uint)((m) << 16 | (n)))
+ 
+ // in-memory copy of an inode
+diff --git a/kernel/memlayout.h b/kernel/memlayout.h
+index 4f026ed..8d1cb0e 100644
+--- a/kernel/memlayout.h
++++ b/kernel/memlayout.h
+@@ -27,15 +27,15 @@
+ 
+ // core-local interrupt controller (CLINT)
+ #define CLINT_BASE  0x02000000L
+-#define CLINT(hart) (CLINT_BASE + (hart) * 4)
++#define CLINT(hart) (CLINT_BASE + (hart)*4)
+ 
+ // qemu puts platform-level interrupt controller (PLIC) here.
+ #define PLIC                 0x0c000000L
+ #define PLIC_PRIORITY        (PLIC + 0x0)
+ #define PLIC_PENDING         (PLIC + 0x1000)
+-#define PLIC_SENABLE(hart)   (PLIC + 0x2080 + (hart) * 0x100)
+-#define PLIC_SPRIORITY(hart) (PLIC + 0x201000 + (hart) * 0x2000)
+-#define PLIC_SCLAIM(hart)    (PLIC + 0x201004 + (hart) * 0x2000)
++#define PLIC_SENABLE(hart)   (PLIC + 0x2080 + (hart)*0x100)
++#define PLIC_SPRIORITY(hart) (PLIC + 0x201000 + (hart)*0x2000)
++#define PLIC_SCLAIM(hart)    (PLIC + 0x201004 + (hart)*0x2000)
+ 
+ // the kernel expects there to be RAM
+ // for use by the kernel and user pages
+diff --git a/kernel/riscv.h b/kernel/riscv.h
+index 3e982ab..fb5bacc 100644
+--- a/kernel/riscv.h
++++ b/kernel/riscv.h
+@@ -403,7 +403,7 @@ typedef uint64 *pagetable_t; // 512 PTEs
+ 
+ #define PTE2PA(pte) (((pte) >> 10) << 12)
+ 
+-#define PTE_FLAGS(pte) ((pte) & 0x3FF)
++#define PTE_FLAGS(pte) ((pte)&0x3FF)
+ 
+ // extract the three 9-bit page table indices from a virtual address.
+ #define PXMASK         0x1FF // 9 bits
+diff --git a/user/fuzzexec.c b/user/fuzzexec.c
+index b56808f..52bedab 100644
+--- a/user/fuzzexec.c
++++ b/user/fuzzexec.c
+@@ -55,8 +55,7 @@ valid_scenario(uint count, uint size)
+   return offset == size;
+ }
+ 
+-static void __attribute__((noreturn))
+-finish(int status)
++static void __attribute__((noreturn)) finish(int status)
+ {
+   printf("\nFUZZ_DONE status=%d\n", status);
+   exit(status);

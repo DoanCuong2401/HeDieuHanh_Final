@@ -1,0 +1,6 @@
+{
+  "detected": true,
+  "diagnostic": "EDU002 mock bounds rejected requested=65 capacity=64",
+  "fixture_id": "EDU002",
+  "origin": "synthetic_fixture"
+}

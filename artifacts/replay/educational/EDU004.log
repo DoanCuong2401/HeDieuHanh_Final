@@ -1,0 +1,13 @@
+{
+  "expected_diagnostic": "EDU004 checked multiplication overflow count=9223372036854775809 size=2",
+  "failure_identity_preserved": true,
+  "fixture_id": "EDU004",
+  "kernel_bug_reproduction": false,
+  "observed_diagnostic": "EDU004 checked multiplication overflow count=9223372036854775809 size=2",
+  "origin": "synthetic_fixture",
+  "original_length": 7,
+  "reduced_length": 1,
+  "repetitions_per_sequence": 3,
+  "status": "PASS"
+}
+Synthetic fixture replay only; not actual kernel bug reproduction.

@@ -1,0 +1,99 @@
+{
+  "expected_diagnostic": "EDU003 duplicate release rejected resource=mock-resource",
+  "fixture_id": "EDU003",
+  "observed_diagnostic": "EDU003 duplicate release rejected resource=mock-resource",
+  "origin": "synthetic_fixture",
+  "original_length": 7,
+  "original_sequence": [
+    {
+      "args": [],
+      "name": "noop"
+    },
+    {
+      "args": [],
+      "name": "noop"
+    },
+    {
+      "args": [
+        "EDU003"
+      ],
+      "name": "fixture"
+    },
+    {
+      "args": [],
+      "name": "noop"
+    },
+    {
+      "args": [
+        "EDU004"
+      ],
+      "name": "fixture"
+    },
+    {
+      "args": [],
+      "name": "noop"
+    },
+    {
+      "args": [],
+      "name": "noop"
+    }
+  ],
+  "record_type": "educational_fixture_minimization",
+  "reduced_length": 1,
+  "reduced_sequence": [
+    {
+      "args": [
+        "EDU003"
+      ],
+      "name": "fixture"
+    }
+  ],
+  "reproducibility": {
+    "deterministic": true,
+    "failure_identity_preserved": true,
+    "one_deletion_minimal": true,
+    "original_observations": [
+      {
+        "detected": true,
+        "diagnostic": "EDU003 duplicate release rejected resource=mock-resource",
+        "fixture_id": "EDU003",
+        "origin": "synthetic_fixture"
+      },
+      {
+        "detected": true,
+        "diagnostic": "EDU003 duplicate release rejected resource=mock-resource",
+        "fixture_id": "EDU003",
+        "origin": "synthetic_fixture"
+      },
+      {
+        "detected": true,
+        "diagnostic": "EDU003 duplicate release rejected resource=mock-resource",
+        "fixture_id": "EDU003",
+        "origin": "synthetic_fixture"
+      }
+    ],
+    "reduced_observations": [
+      {
+        "detected": true,
+        "diagnostic": "EDU003 duplicate release rejected resource=mock-resource",
+        "fixture_id": "EDU003",
+        "origin": "synthetic_fixture"
+      },
+      {
+        "detected": true,
+        "diagnostic": "EDU003 duplicate release rejected resource=mock-resource",
+        "fixture_id": "EDU003",
+        "origin": "synthetic_fixture"
+      },
+      {
+        "detected": true,
+        "diagnostic": "EDU003 duplicate release rejected resource=mock-resource",
+        "fixture_id": "EDU003",
+        "origin": "synthetic_fixture"
+      }
+    ],
+    "repetitions_per_sequence": 3,
+    "status": "PASS"
+  },
+  "schema_version": 1
+}

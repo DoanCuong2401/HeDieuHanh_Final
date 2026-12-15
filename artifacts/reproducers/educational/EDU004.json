@@ -1,0 +1,99 @@
+{
+  "expected_diagnostic": "EDU004 checked multiplication overflow count=9223372036854775809 size=2",
+  "fixture_id": "EDU004",
+  "observed_diagnostic": "EDU004 checked multiplication overflow count=9223372036854775809 size=2",
+  "origin": "synthetic_fixture",
+  "original_length": 7,
+  "original_sequence": [
+    {
+      "args": [],
+      "name": "noop"
+    },
+    {
+      "args": [],
+      "name": "noop"
+    },
+    {
+      "args": [
+        "EDU004"
+      ],
+      "name": "fixture"
+    },
+    {
+      "args": [],
+      "name": "noop"
+    },
+    {
+      "args": [
+        "EDU005"
+      ],
+      "name": "fixture"
+    },
+    {
+      "args": [],
+      "name": "noop"
+    },
+    {
+      "args": [],
+      "name": "noop"
+    }
+  ],
+  "record_type": "educational_fixture_minimization",
+  "reduced_length": 1,
+  "reduced_sequence": [
+    {
+      "args": [
+        "EDU004"
+      ],
+      "name": "fixture"
+    }
+  ],
+  "reproducibility": {
+    "deterministic": true,
+    "failure_identity_preserved": true,
+    "one_deletion_minimal": true,
+    "original_observations": [
+      {
+        "detected": true,
+        "diagnostic": "EDU004 checked multiplication overflow count=9223372036854775809 size=2",
+        "fixture_id": "EDU004",
+        "origin": "synthetic_fixture"
+      },
+      {
+        "detected": true,
+        "diagnostic": "EDU004 checked multiplication overflow count=9223372036854775809 size=2",
+        "fixture_id": "EDU004",
+        "origin": "synthetic_fixture"
+      },
+      {
+        "detected": true,
+        "diagnostic": "EDU004 checked multiplication overflow count=9223372036854775809 size=2",
+        "fixture_id": "EDU004",
+        "origin": "synthetic_fixture"
+      }
+    ],
+    "reduced_observations": [
+      {
+        "detected": true,
+        "diagnostic": "EDU004 checked multiplication overflow count=9223372036854775809 size=2",
+        "fixture_id": "EDU004",
+        "origin": "synthetic_fixture"
+      },
+      {
+        "detected": true,
+        "diagnostic": "EDU004 checked multiplication overflow count=9223372036854775809 size=2",
+        "fixture_id": "EDU004",
+        "origin": "synthetic_fixture"
+      },
+      {
+        "detected": true,
+        "diagnostic": "EDU004 checked multiplication overflow count=9223372036854775809 size=2",
+        "fixture_id": "EDU004",
+        "origin": "synthetic_fixture"
+      }
+    ],
+    "repetitions_per_sequence": 3,
+    "status": "PASS"
+  },
+  "schema_version": 1
+}

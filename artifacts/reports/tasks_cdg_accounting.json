@@ -1,0 +1,22 @@
+{
+  "normal_qemu_status": {
+    "checks": {
+      "echo_hello_observed": true,
+      "forktest_ok_observed": true,
+      "ls_readme_observed": true,
+      "usertests_pass_observed": true
+    },
+    "coverage": null,
+    "coverage_note": "Normal kernel has no compiler coverage export; trap PCs are diagnostics only.",
+    "origin": "qemu_console",
+    "qemu_exit": 0,
+    "status": "PASS",
+    "timed_out": false
+  },
+  "normal_disk_unchanged": true,
+  "resource_warning_count_observed": 0,
+  "scope_caveat": "Normal syscalls are not all wrapped in accounting scopes; warning absence is not proof of leak freedom.",
+  "host_balanced_pairs": 512,
+  "host_harness_status": "PASS",
+  "normal_log": "artifacts/logs/demo_o0px8am3/normal_console.log"
+}

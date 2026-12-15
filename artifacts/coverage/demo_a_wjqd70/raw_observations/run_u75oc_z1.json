@@ -1,0 +1,231 @@
+{
+  "coverage": [
+    "00000000800043f0->0000000080004408",
+    "0000000080004408->0000000080004424",
+    "0000000080004424->000000008000442c",
+    "0000000080004424->0000000080004434",
+    "000000008000442c->0000000080004434",
+    "0000000080004434->000000008000443c",
+    "000000008000443c->0000000080004444",
+    "0000000080004444->0000000080004762",
+    "0000000080004444->0000000080004804",
+    "0000000080004476->0000000080004488",
+    "0000000080004488->0000000080004492",
+    "0000000080004488->00000000800044b8",
+    "0000000080004492->0000000080004488",
+    "00000000800044a0->0000000080005060",
+    "00000000800044a0->0000000080005074",
+    "00000000800044b8->00000000800044a0",
+    "0000000080004738->00000000800043f0",
+    "0000000080004762->0000000080004778",
+    "00000000800047ec->00000000800043f0",
+    "0000000080004804->0000000080004824",
+    "0000000080005020->0000000080005046",
+    "0000000080005046->0000000080004476",
+    "0000000080005060->0000000080004476",
+    "0000000080005074->000000008000508e",
+    "000000008000508e->0000000080005110"
+  ],
+  "case_id": null,
+  "status": "completed",
+  "stdout": "\nxv6 kernel is booting\n\ninit: starting sh\n$ fuzzexec scenario\n\nFUZZ_OP index=0 code=5\nKCOV_HIT pid=4 op=0 index=0 pc=0x0000000080005020\nKCOV_HIT pid=4 op=0 index=1 pc=0x0000000080005046\nKCOV_HIT pid=4 op=0 index=2 pc=0x0000000080004476\nKCOV_HIT pid=4 op=0 index=3 pc=0x0000000080004488\nKCOV_HIT pid=4 op=0 index=4 pc=0x0000000080004492\nKCOV_HIT pid=4 op=0 index=5 pc=0x0000000080004488\nKCOV_HIT pid=4 op=0 index=6 pc=0x0000000080004492\nKCOV_HIT pid=4 op=0 index=7 pc=0x0000000080004488\nKCOV_HIT pid=4 op=0 index=8 pc=0x0000000080004492\nKCOV_HIT pid=4 op=0 index=9 pc=0x0000000080004488\nKCOV_HIT pid=4 op=0 index=10 pc=0x00000000800044b8\nKCOV_HIT pid=4 op=0 index=11 pc=0x00000000800044a0\nKCOV_HIT pid=4 op=0 index=12 pc=0x0000000080005060\nKCOV_HIT pid=4 op=0 index=13 pc=0x0000000080004476\nKCOV_HIT pid=4 op=0 index=14 pc=0x0000000080004488\nKCOV_HIT pid=4 op=0 index=15 pc=0x0000000080004492\nKCOV_HIT pid=4 op=0 index=16 pc=0x0000000080004488\nKCOV_HIT pid=4 op=0 index=17 pc=0x0000000080004492\nKCOV_HIT pid=4 op=0 index=18 pc=0x0000000080004488\nKCOV_HIT pid=4 op=0 index=19 pc=0x0000000080004492\nKCOV_HIT pid=4 op=0 index=20 pc=0x0000000080004488\nKCOV_HIT pid=4 op=0 index=21 pc=0x0000000080004492\nKCOV_HIT pid=4 op=0 index=22 pc=0x0000000080004488\nKCOV_HIT pid=4 op=0 index=23 pc=0x00000000800044b8\nKCOV_HIT pid=4 op=0 index=24 pc=0x00000000800044a0\nKCOV_HIT pid=4 op=0 index=25 pc=0x0000000080005074\nKCOV_HIT pid=4 op=0 index=26 pc=0x000000008000508e\nKCOV_HIT pid=4 op=0 index=27 pc=0x0000000080005110\n\nKCOV_BEGIN pid=4 op=0 count=28 dropped=0\nKCOV_PC index=0 pc=0x0000000080005020\nKCOV_PC index=1 pc=0x0000000080005046\nKCOV_PC index=2 pc=0x0000000080004476\nKCOV_PC index=3 pc=0x0000000080004488\nKCOV_PC index=4 pc=0x0000000080004492\nKCOV_PC index=5 pc=0x0000000080004488\nKCOV_PC index=6 pc=0x0000000080004492\nKCOV_PC index=7 pc=0x0000000080004488\nKCOV_PC index=8 pc=0x0000000080004492\nKCOV_PC index=9 pc=0x0000000080004488\nKCOV_PC index=10 pc=0x00000000800044b8\nKCOV_PC index=11 pc=0x00000000800044a0\nKCOV_PC index=12 pc=0x0000000080005060\nKCOV_PC index=13 pc=0x0000000080004476\nKCOV_PC index=14 pc=0x0000000080004488\nKCOV_PC index=15 pc=0x0000000080004492\nKCOV_PC index=16 pc=0x0000000080004488\nKCOV_PC index=17 pc=0x0000000080004492\nKCOV_PC index=18 pc=0x0000000080004488\nKCOV_PC index=19 pc=0x0000000080004492\nKCOV_PC index=20 pc=0x0000000080004488\nKCOV_PC index=21 pc=0x0000000080004492\nKCOV_PC index=22 pc=0x0000000080004488\nKCOV_PC index=23 pc=0x00000000800044b8\nKCOV_PC index=24 pc=0x00000000800044a0\nKCOV_PC index=25 pc=0x0000000080005074\nKCOV_PC index=26 pc=0x000000008000508e\nKCOV_PC index=27 pc=0x0000000080005110\nKCOV_END\nFUZZ_RET index=0 value=0\n\nFUZZ_OP index=1 code=2\nKCOV_HIT pid=4 op=1 index=0 pc=0x0000000080004738\nKCOV_HIT pid=4 op=1 index=1 pc=0x00000000800043f0\nKCOV_HIT pid=4 op=1 index=2 pc=0x0000000080004408\nKCOV_HIT pid=4 op=1 index=3 pc=0x0000000080004424\nKCOV_HIT pid=4 op=1 index=4 pc=0x0000000080004434\nKCOV_HIT pid=4 op=1 index=5 pc=0x000000008000443c\nKCOV_HIT pid=4 op=1 index=6 pc=0x0000000080004444\nKCOV_HIT pid=4 op=1 index=7 pc=0x0000000080004762\nKCOV_HIT pid=4 op=1 index=8 pc=0x0000000080004778\n\nKCOV_BEGIN pid=4 op=1 count=9 dropped=0\nKCOV_PC index=0 pc=0x0000000080004738\nKCOV_PC index=1 pc=0x00000000800043f0\nKCOV_PC index=2 pc=0x0000000080004408\nKCOV_PC index=3 pc=0x0000000080004424\nKCOV_PC index=4 pc=0x0000000080004434\nKCOV_PC index=5 pc=0x000000008000443c\nKCOV_PC index=6 pc=0x0000000080004444\nKCOV_PC index=7 pc=0x0000000080004762\nKCOV_PC index=8 pc=0x0000000080004778\nKCOV_END\nFUZZ_RET index=1 value=0\n\nFUZZ_OP index=2 code=4\nKCOV_HIT pid=4 op=2 index=0 pc=0x00000000800047ec\nKCOV_HIT pid=4 op=2 index=1 pc=0x00000000800043f0\nKCOV_HIT pid=4 op=2 index=2 pc=0x0000000080004408\nKCOV_HIT pid=4 op=2 index=3 pc=0x0000000080004424\nKCOV_HIT pid=4 op=2 index=4 pc=0x000000008000442c\nKCOV_HIT pid=4 op=2 index=5 pc=0x0000000080004434\nKCOV_HIT pid=4 op=2 index=6 pc=0x000000008000443c\nKCOV_HIT pid=4 op=2 index=7 pc=0x0000000080004444\nKCOV_HIT pid=4 op=2 index=8 pc=0x0000000080004804\nKCOV_HIT pid=4 op=2 index=9 pc=0x0000000080004824\n\nKCOV_BEGIN pid=4 op=2 count=10 dropped=0\nKCOV_PC index=0 pc=0x00000000800047ec\nKCOV_PC index=1 pc=0x00000000800043f0\nKCOV_PC index=2 pc=0x0000000080004408\nKCOV_PC index=3 pc=0x0000000080004424\nKCOV_PC index=4 pc=0x000000008000442c\nKCOV_PC index=5 pc=0x0000000080004434\nKCOV_PC index=6 pc=0x000000008000443c\nKCOV_PC index=7 pc=0x0000000080004444\nKCOV_PC index=8 pc=0x0000000080004804\nKCOV_PC index=9 pc=0x0000000080004824\nKCOV_END\nFUZZ_RET index=2 value=0\n\nFUZZ_OP index=3 code=4\nKCOV_HIT pid=4 op=3 index=0 pc=0x00000000800047ec\nKCOV_HIT pid=4 op=3 index=1 pc=0x00000000800043f0\nKCOV_HIT pid=4 op=3 index=2 pc=0x0000000080004408\nKCOV_HIT pid=4 op=3 index=3 pc=0x0000000080004424\nKCOV_HIT pid=4 op=3 index=4 pc=0x000000008000442c\nKCOV_HIT pid=4 op=3 index=5 pc=0x0000000080004434\nKCOV_HIT pid=4 op=3 index=6 pc=0x000000008000443c\nKCOV_HIT pid=4 op=3 index=7 pc=0x0000000080004444\nKCOV_HIT pid=4 op=3 index=8 pc=0x0000000080004804\nKCOV_HIT pid=4 op=3 index=9 pc=0x0000000080004824\n\nKCOV_BEGIN pid=4 op=3 count=10 dropped=0\nKCOV_PC index=0 pc=0x00000000800047ec\nKCOV_PC index=1 pc=0x00000000800043f0\nKCOV_PC index=2 pc=0x0000000080004408\nKCOV_PC index=3 pc=0x0000000080004424\nKCOV_PC index=4 pc=0x000000008000442c\nKCOV_PC index=5 pc=0x0000000080004434\nKCOV_PC index=6 pc=0x000000008000443c\nKCOV_PC index=7 pc=0x0000000080004444\nKCOV_PC index=8 pc=0x0000000080004804\nKCOV_PC index=9 pc=0x0000000080004824\nKCOV_END\nFUZZ_RET index=3 value=0\n\nFUZZ_DONE status=0\nQEMU: Terminated\n\r",
+  "exit_code": 0,
+  "guest_exit": 0,
+  "timed_out": false,
+  "panic": null,
+  "traces": [
+    {
+      "pid": 4,
+      "operation": 0,
+      "pcs": [
+        2147504160,
+        2147504198,
+        2147501174,
+        2147501192,
+        2147501202,
+        2147501192,
+        2147501202,
+        2147501192,
+        2147501202,
+        2147501192,
+        2147501240,
+        2147501216,
+        2147504224,
+        2147501174,
+        2147501192,
+        2147501202,
+        2147501192,
+        2147501202,
+        2147501192,
+        2147501202,
+        2147501192,
+        2147501202,
+        2147501192,
+        2147501240,
+        2147501216,
+        2147504244,
+        2147504270,
+        2147504400
+      ],
+      "complete": true,
+      "dropped": 0
+    },
+    {
+      "pid": 4,
+      "operation": 1,
+      "pcs": [
+        2147501880,
+        2147501040,
+        2147501064,
+        2147501092,
+        2147501108,
+        2147501116,
+        2147501124,
+        2147501922,
+        2147501944
+      ],
+      "complete": true,
+      "dropped": 0
+    },
+    {
+      "pid": 4,
+      "operation": 2,
+      "pcs": [
+        2147502060,
+        2147501040,
+        2147501064,
+        2147501092,
+        2147501100,
+        2147501108,
+        2147501116,
+        2147501124,
+        2147502084,
+        2147502116
+      ],
+      "complete": true,
+      "dropped": 0
+    },
+    {
+      "pid": 4,
+      "operation": 3,
+      "pcs": [
+        2147502060,
+        2147501040,
+        2147501064,
+        2147501092,
+        2147501100,
+        2147501108,
+        2147501116,
+        2147501124,
+        2147502084,
+        2147502116
+      ],
+      "complete": true,
+      "dropped": 0
+    }
+  ],
+  "returns": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      3,
+      0
+    ]
+  ],
+  "pcs": [
+    2147504160,
+    2147504198,
+    2147501174,
+    2147501192,
+    2147501202,
+    2147501192,
+    2147501202,
+    2147501192,
+    2147501202,
+    2147501192,
+    2147501240,
+    2147501216,
+    2147504224,
+    2147501174,
+    2147501192,
+    2147501202,
+    2147501192,
+    2147501202,
+    2147501192,
+    2147501202,
+    2147501192,
+    2147501202,
+    2147501192,
+    2147501240,
+    2147501216,
+    2147504244,
+    2147504270,
+    2147504400,
+    2147501880,
+    2147501040,
+    2147501064,
+    2147501092,
+    2147501108,
+    2147501116,
+    2147501124,
+    2147501922,
+    2147501944,
+    2147502060,
+    2147501040,
+    2147501064,
+    2147501092,
+    2147501100,
+    2147501108,
+    2147501116,
+    2147501124,
+    2147502084,
+    2147502116,
+    2147502060,
+    2147501040,
+    2147501064,
+    2147501092,
+    2147501100,
+    2147501108,
+    2147501116,
+    2147501124,
+    2147502084,
+    2147502116
+  ],
+  "origin": "qemu",
+  "coverage_kind": "selected_hook_transitions",
+  "operations": [
+    {
+      "name": "pipe",
+      "args": []
+    },
+    {
+      "name": "read",
+      "args": [
+        3,
+        0
+      ]
+    },
+    {
+      "name": "close",
+      "args": [
+        3
+      ]
+    },
+    {
+      "name": "close",
+      "args": [
+        4
+      ]
+    }
+  ]
+}

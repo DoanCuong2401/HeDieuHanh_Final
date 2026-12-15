@@ -1,0 +1,6 @@
+{
+  "detected": true,
+  "diagnostic": "EDU005 resource imbalance allocated=2 released=1 expected_delta=0 outstanding=1",
+  "fixture_id": "EDU005",
+  "origin": "synthetic_fixture"
+}

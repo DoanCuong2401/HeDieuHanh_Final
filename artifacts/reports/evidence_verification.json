@@ -1,0 +1,55 @@
+{
+  "migration_hashes_preserved": true,
+  "measured_runs": {
+    "demo_am2q72zg": {
+      "status": "PASS",
+      "cumulative_transitions": [
+        30,
+        37,
+        39
+      ],
+      "normal_disk_unchanged": true
+    },
+    "demo_fmzytg2f": {
+      "status": "PASS",
+      "cumulative_transitions": [
+        30,
+        37,
+        39
+      ],
+      "normal_disk_unchanged": true
+    }
+  },
+  "educational_replay": [
+    {
+      "fixture_id": "EDU001",
+      "exit_code": 0,
+      "identical_replays": 2,
+      "kernel_bug_reproduction": false
+    },
+    {
+      "fixture_id": "EDU002",
+      "exit_code": 0,
+      "identical_replays": 2,
+      "kernel_bug_reproduction": false
+    },
+    {
+      "fixture_id": "EDU003",
+      "exit_code": 0,
+      "identical_replays": 2,
+      "kernel_bug_reproduction": false
+    },
+    {
+      "fixture_id": "EDU004",
+      "exit_code": 0,
+      "identical_replays": 2,
+      "kernel_bug_reproduction": false
+    },
+    {
+      "fixture_id": "EDU005",
+      "exit_code": 0,
+      "identical_replays": 2,
+      "kernel_bug_reproduction": false
+    }
+  ]
+}

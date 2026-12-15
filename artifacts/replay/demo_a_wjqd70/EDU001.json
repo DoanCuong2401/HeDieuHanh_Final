@@ -1,0 +1,12 @@
+{
+  "expected_diagnostic": "EDU001 mock poison mismatch offset=63 expected=0xdf observed=0x00",
+  "failure_identity_preserved": true,
+  "fixture_id": "EDU001",
+  "kernel_bug_reproduction": false,
+  "observed_diagnostic": "EDU001 mock poison mismatch offset=63 expected=0xdf observed=0x00",
+  "origin": "synthetic_fixture",
+  "original_length": 7,
+  "reduced_length": 1,
+  "repetitions_per_sequence": 3,
+  "status": "PASS"
+}

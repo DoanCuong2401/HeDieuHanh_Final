@@ -1,0 +1,32 @@
+{
+  "checked_at_utc": "2026-12-15T04:48:06.590190+00:00",
+  "python": "3.10.12",
+  "packages": {
+    "pytest": "9.2.0",
+    "numpy": "1.26.4",
+    "matplotlib": "3.8.4",
+    "pyparsing": "3.3.3"
+  },
+  "checks": {
+    "pip_check": {
+      "command": [
+        "/home/doancuong/HeDieuHanh/xv6-riscv/.venv/bin/python3",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/logs/final/pip_check.log"
+    },
+    "c_harnesses": {
+      "command": [
+        "/home/doancuong/HeDieuHanh/xv6-riscv/.venv/bin/python3",
+        "scripts/check_kernel_hooks.py"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/logs/final/c_harnesses.log"
+    }
+  },
+  "branch": "completion/26134-final",
+  "head": "881ae44993d0f5fd5a705d017a9eb1d4f2799cf3"
+}

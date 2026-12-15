@@ -1,0 +1,6 @@
+{
+  "detected": true,
+  "diagnostic": "EDU004 checked multiplication overflow count=9223372036854775809 size=2",
+  "fixture_id": "EDU004",
+  "origin": "synthetic_fixture"
+}

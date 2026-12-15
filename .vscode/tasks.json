@@ -1,0 +1,14 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Validate xv6 kernel hooks (faults disabled)",
+			"type": "shell",
+			"command": "make -B kernel_patches/planted_bugs.o PLANTED_BUG_MASK=0 && make -j\"$(nproc)\" kernel/kernel fs.img fuzz-build PLANTED_BUG_MASK=0",
+			"problemMatcher": [
+				"$gcc"
+			],
+			"group": "build"
+		}
+	]
+}

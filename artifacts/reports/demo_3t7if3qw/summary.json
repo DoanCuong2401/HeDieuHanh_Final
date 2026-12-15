@@ -1,0 +1,229 @@
+{
+  "build_mode": "built with faults disabled",
+  "guest_fault_injection": "disabled",
+  "kernel_vulnerabilities_discovered": null,
+  "measured": {
+    "coverage_kind": "selected_hook_transitions",
+    "cumulative_transitions": 39,
+    "full_kernel_coverage": false,
+    "instrumented_files": [
+      "kernel/sysproc.c",
+      "kernel/sysfile.c"
+    ],
+    "origin": "qemu",
+    "status": "PASS",
+    "workloads": [
+      {
+        "cumulative_transitions": 30,
+        "dropped": 0,
+        "observed_transitions": 30,
+        "retained_pcs": 41,
+        "returns": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            16
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "sample_observed_pcs": [
+          "0x80004bcc",
+          "0x80004bee",
+          "0x80004cd0",
+          "0x80004ce0",
+          "0x80004c18",
+          "0x80004c34",
+          "0x80004c42",
+          "0x80004476"
+        ],
+        "workload": "read_readme",
+        "workload_index": 1
+      },
+      {
+        "cumulative_transitions": 37,
+        "dropped": 0,
+        "observed_transitions": 25,
+        "retained_pcs": 57,
+        "returns": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "sample_observed_pcs": [
+          "0x80005020",
+          "0x80005046",
+          "0x80004476",
+          "0x80004488",
+          "0x80004492",
+          "0x80004488",
+          "0x80004492",
+          "0x80004488"
+        ],
+        "workload": "pipe_zero_read",
+        "workload_index": 2
+      },
+      {
+        "cumulative_transitions": 39,
+        "dropped": 0,
+        "observed_transitions": 2,
+        "retained_pcs": 4,
+        "returns": [
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            212992
+          ]
+        ],
+        "sample_observed_pcs": [
+          "0x800041d4",
+          "0x80004216",
+          "0x8000427a",
+          "0x8000428a"
+        ],
+        "workload": "fork_sbrk_zero",
+        "workload_index": 3
+      }
+    ]
+  },
+  "measured_kernel_sha256": "099b9072a09431feeaab7e159382521bcfd3879ade3c9ee1b100b93884043e32",
+  "normal": {
+    "checks": {
+      "echo_hello_observed": true,
+      "forktest_ok_observed": true,
+      "ls_readme_observed": true,
+      "usertests_pass_observed": true
+    },
+    "coverage": null,
+    "coverage_note": "Normal kernel has no compiler coverage export; trap PCs are diagnostics only.",
+    "origin": "qemu_console",
+    "qemu_exit": 0,
+    "status": "PASS",
+    "timed_out": false
+  },
+  "normal_disk_unchanged": true,
+  "normal_kernel_sha256": "2d64cdc978cb9fe800bd39145e20b4552c657d4f8228c35ce496e912ab1ecab0",
+  "paths": {
+    "coverage": "coverage/demo_3t7if3qw",
+    "fixtures": "fixtures/demo_3t7if3qw",
+    "logs": "logs/demo_3t7if3qw",
+    "replay": "replay/demo_3t7if3qw",
+    "reports": "reports/demo_3t7if3qw",
+    "reproducers": "reproducers/demo_3t7if3qw"
+  },
+  "scope": "local reliability demonstration, not live-bug fuzzing",
+  "status": "PASS",
+  "synthetic_fixtures": [
+    {
+      "detected": true,
+      "diagnostic": "EDU001 mock poison mismatch offset=63 expected=0xdf observed=0x00",
+      "fixture_id": "EDU001",
+      "origin": "synthetic_fixture",
+      "replay": {
+        "expected_diagnostic": "EDU001 mock poison mismatch offset=63 expected=0xdf observed=0x00",
+        "failure_identity_preserved": true,
+        "fixture_id": "EDU001",
+        "kernel_bug_reproduction": false,
+        "observed_diagnostic": "EDU001 mock poison mismatch offset=63 expected=0xdf observed=0x00",
+        "origin": "synthetic_fixture",
+        "original_length": 7,
+        "reduced_length": 1,
+        "repetitions_per_sequence": 3,
+        "status": "PASS"
+      }
+    },
+    {
+      "detected": true,
+      "diagnostic": "EDU002 mock bounds rejected requested=65 capacity=64",
+      "fixture_id": "EDU002",
+      "origin": "synthetic_fixture",
+      "replay": {
+        "expected_diagnostic": "EDU002 mock bounds rejected requested=65 capacity=64",
+        "failure_identity_preserved": true,
+        "fixture_id": "EDU002",
+        "kernel_bug_reproduction": false,
+        "observed_diagnostic": "EDU002 mock bounds rejected requested=65 capacity=64",
+        "origin": "synthetic_fixture",
+        "original_length": 7,
+        "reduced_length": 1,
+        "repetitions_per_sequence": 3,
+        "status": "PASS"
+      }
+    },
+    {
+      "detected": true,
+      "diagnostic": "EDU003 duplicate release rejected resource=mock-resource",
+      "fixture_id": "EDU003",
+      "origin": "synthetic_fixture",
+      "replay": {
+        "expected_diagnostic": "EDU003 duplicate release rejected resource=mock-resource",
+        "failure_identity_preserved": true,
+        "fixture_id": "EDU003",
+        "kernel_bug_reproduction": false,
+        "observed_diagnostic": "EDU003 duplicate release rejected resource=mock-resource",
+        "origin": "synthetic_fixture",
+        "original_length": 7,
+        "reduced_length": 1,
+        "repetitions_per_sequence": 3,
+        "status": "PASS"
+      }
+    },
+    {
+      "detected": true,
+      "diagnostic": "EDU004 checked multiplication overflow count=9223372036854775809 size=2",
+      "fixture_id": "EDU004",
+      "origin": "synthetic_fixture",
+      "replay": {
+        "expected_diagnostic": "EDU004 checked multiplication overflow count=9223372036854775809 size=2",
+        "failure_identity_preserved": true,
+        "fixture_id": "EDU004",
+        "kernel_bug_reproduction": false,
+        "observed_diagnostic": "EDU004 checked multiplication overflow count=9223372036854775809 size=2",
+        "origin": "synthetic_fixture",
+        "original_length": 7,
+        "reduced_length": 1,
+        "repetitions_per_sequence": 3,
+        "status": "PASS"
+      }
+    },
+    {
+      "detected": true,
+      "diagnostic": "EDU005 resource imbalance allocated=2 released=1 expected_delta=0 outstanding=1",
+      "fixture_id": "EDU005",
+      "origin": "synthetic_fixture",
+      "replay": {
+        "expected_diagnostic": "EDU005 resource imbalance allocated=2 released=1 expected_delta=0 outstanding=1",
+        "failure_identity_preserved": true,
+        "fixture_id": "EDU005",
+        "kernel_bug_reproduction": false,
+        "observed_diagnostic": "EDU005 resource imbalance allocated=2 released=1 expected_delta=0 outstanding=1",
+        "origin": "synthetic_fixture",
+        "original_length": 7,
+        "reduced_length": 1,
+        "repetitions_per_sequence": 3,
+        "status": "PASS"
+      }
+    }
+  ]
+}

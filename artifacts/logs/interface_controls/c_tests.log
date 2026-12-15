@@ -1,0 +1,10 @@
+kcov_san: all tests passed
+PASS kcov_san
+fuzz_cov: all isolated exporter tests passed
+PASS fuzz_cov
+kcov_san: host concurrency/accounting tests passed (512 alloc/free pairs)
+PASS concurrency
+planted_bugs: disabled mode passed
+PASS fixtures_disabled
+planted_bugs: all fault and control tests passed
+PASS fixtures_mock_enabled

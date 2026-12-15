@@ -1,0 +1,6 @@
+{
+  "detected": true,
+  "diagnostic": "EDU003 duplicate release rejected resource=mock-resource",
+  "fixture_id": "EDU003",
+  "origin": "synthetic_fixture"
+}

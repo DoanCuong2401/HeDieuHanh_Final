@@ -1,0 +1,128 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-9.2.0, pluggy-1.7.0 -- /home/doancuong/HeDieuHanh/xv6-riscv/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/doancuong/HeDieuHanh/xv6-riscv
+collecting ... collected 77 items
+
+tests/test_coverage_scope.py::CoverageScopeTests::test_invalid_protocol_bounds_and_disagreement_rejected 
+tests/test_coverage_scope.py::CoverageScopeTests::test_invalid_protocol_bounds_and_disagreement_rejected PASSED [  1%]
+tests/test_coverage_scope.py::CoverageScopeTests::test_no_edges_cross_operations_or_processes_and_partial_is_marked PASSED [  2%]
+tests/test_coverage_scope.py::CoverageScopeTests::test_only_explicit_kcov_records_form_coverage PASSED [  3%]
+tests/test_demo_reliability.py::ReliabilityDemoTests::test_failed_normal_run_saves_evidence_without_fabricating_plot PASSED [  5%]
+tests/test_demo_reliability.py::ReliabilityDemoTests::test_invalid_deadline_rejected_before_creating_output PASSED [  6%]
+tests/test_demo_reliability.py::ReliabilityDemoTests::test_separate_normal_measurements_and_synthetic_fixtures PASSED [  7%]
+tests/test_demo_reliability.py::ReliabilityDemoTests::test_skip_measured_means_no_curve_not_zero_coverage PASSED [  9%]
+tests/test_educational_fixtures.py::EducationalFixtureTests::test_balanced_resources_no_false_positive PASSED [ 10%]
+tests/test_educational_fixtures.py::EducationalFixtureTests::test_control_configuration_validation 
+tests/test_educational_fixtures.py::EducationalFixtureTests::test_control_configuration_validation PASSED [ 11%]
+tests/test_educational_fixtures.py::EducationalFixtureTests::test_disabled_by_default_and_unknown_id 
+tests/test_educational_fixtures.py::EducationalFixtureTests::test_disabled_by_default_and_unknown_id PASSED [ 12%]
+tests/test_educational_fixtures.py::EducationalFixtureTests::test_edu001_mock_poison_mismatch PASSED [ 14%]
+tests/test_educational_fixtures.py::EducationalFixtureTests::test_edu002_mock_bounds_validation PASSED [ 15%]
+tests/test_educational_fixtures.py::EducationalFixtureTests::test_edu003_duplicate_release_bookkeeping PASSED [ 16%]
+tests/test_educational_fixtures.py::EducationalFixtureTests::test_edu004_checked_arithmetic PASSED [ 18%]
+tests/test_educational_fixtures.py::EducationalFixtureTests::test_edu005_accounting_imbalance PASSED [ 19%]
+tests/test_educational_fixtures.py::EducationalFixtureTests::test_exact_capacity_no_false_positive PASSED [ 20%]
+tests/test_educational_fixtures.py::EducationalFixtureTests::test_first_release_no_false_positive PASSED [ 22%]
+tests/test_educational_fixtures.py::EducationalFixtureTests::test_intact_poison_no_false_positive PASSED [ 23%]
+tests/test_educational_fixtures.py::EducationalFixtureTests::test_largest_nonoverflowing_product_no_false_positive PASSED [ 24%]
+tests/test_fixture_minimization.py::FixtureMinimizationTests::test_disabled_defaults_and_invalid_sequences 
+tests/test_fixture_minimization.py::FixtureMinimizationTests::test_disabled_defaults_and_invalid_sequences PASSED [ 25%]
+tests/test_fixture_minimization.py::FixtureMinimizationTests::test_edu001_poison_minimization PASSED [ 27%]
+tests/test_fixture_minimization.py::FixtureMinimizationTests::test_edu002_bounds_minimization PASSED [ 28%]
+tests/test_fixture_minimization.py::FixtureMinimizationTests::test_edu003_duplicate_release_minimization PASSED [ 29%]
+tests/test_fixture_minimization.py::FixtureMinimizationTests::test_edu004_arithmetic_minimization PASSED [ 31%]
+tests/test_fixture_minimization.py::FixtureMinimizationTests::test_edu005_imbalance_minimization PASSED [ 32%]
+tests/test_fixture_minimization.py::FixtureMinimizationTests::test_replay_cli_fails_closed_for_bad_records_and_legacy_identity PASSED [ 33%]
+tests/test_fixture_minimization.py::FixtureMinimizationTests::test_replay_rejects_tampered_identity_diagnostics_and_evidence 
+tests/test_fixture_minimization.py::FixtureMinimizationTests::test_replay_rejects_tampered_identity_diagnostics_and_evidence PASSED [ 35%]
+tests/test_fixture_minimization.py::FixtureMinimizationTests::test_saved_records_and_replay_are_deterministic_from_other_cwd PASSED [ 36%]
+tests/test_grammar.py::GrammarTests::test_binary_write_payload_is_not_a_c_string PASSED [ 37%]
+tests/test_grammar.py::GrammarTests::test_canonical_serialization_and_command_mapping_order 
+tests/test_grammar.py::GrammarTests::test_canonical_serialization_and_command_mapping_order PASSED [ 38%]
+tests/test_grammar.py::GrammarTests::test_configured_commands_and_hex_values PASSED [ 40%]
+tests/test_grammar.py::GrammarTests::test_empty_context_and_small_fd_limit PASSED [ 41%]
+tests/test_grammar.py::GrammarTests::test_fd_context_and_access_modes PASSED [ 42%]
+tests/test_grammar.py::GrammarTests::test_fd_reuse_pipe_endpoints_and_invalid_dependencies 
+tests/test_grammar.py::GrammarTests::test_fd_reuse_pipe_endpoints_and_invalid_dependencies PASSED [ 44%]
+tests/test_grammar.py::GrammarTests::test_generated_workloads_validate_and_encode 
+tests/test_grammar.py::GrammarTests::test_generated_workloads_validate_and_encode PASSED [ 45%]
+tests/test_grammar.py::GrammarTests::test_limits_and_invalid_requests_do_not_advance_stream 
+tests/test_grammar.py::GrammarTests::test_limits_and_invalid_requests_do_not_advance_stream PASSED [ 46%]
+tests/test_grammar.py::GrammarTests::test_no_global_random_side_effects PASSED [ 48%]
+tests/test_grammar.py::GrammarTests::test_reproducible_stream_and_reset PASSED [ 49%]
+tests/test_grammar.py::GrammarTests::test_strict_configuration_validation 
+tests/test_grammar.py::GrammarTests::test_strict_configuration_validation PASSED [ 50%]
+tests/test_grammar.py::GrammarTests::test_validation_and_zero_length 
+tests/test_grammar.py::GrammarTests::test_validation_and_zero_length PASSED [ 51%]
+tests/test_minimizer.py::MinimizerTests::test_blocks_include_intermediate_sizes PASSED [ 53%]
+tests/test_minimizer.py::MinimizerTests::test_dependency_and_order PASSED [ 54%]
+tests/test_minimizer.py::MinimizerTests::test_dependency_guard_prevents_invalid_runner_calls PASSED [ 55%]
+tests/test_minimizer.py::MinimizerTests::test_deterministic_probe_order_and_finite_reduction PASSED [ 57%]
+tests/test_minimizer.py::MinimizerTests::test_empty_always_true_and_irreducible PASSED [ 58%]
+tests/test_minimizer.py::MinimizerTests::test_empty_sequence_with_guards PASSED [ 59%]
+tests/test_minimizer.py::MinimizerTests::test_explicit_identity_rejects_a_different_failure PASSED [ 61%]
+tests/test_minimizer.py::MinimizerTests::test_invalid_initial_sequence 
+tests/test_minimizer.py::MinimizerTests::test_invalid_initial_sequence PASSED [ 62%]
+tests/test_minimizer.py::MinimizerTests::test_invalid_types_and_callback_exceptions 
+tests/test_minimizer.py::MinimizerTests::test_invalid_types_and_callback_exceptions PASSED [ 63%]
+tests/test_minimizer.py::MinimizerTests::test_nested_input_isolated_from_callback_mutation PASSED [ 64%]
+tests/test_minimizer.py::MinimizerTests::test_predicate_errors_are_not_treated_as_reproductions PASSED [ 66%]
+tests/test_minimizer.py::MinimizerTests::test_restart_single_pass_for_non_monotonic_predicate PASSED [ 67%]
+tests/test_minimizer.py::MinimizerTests::test_retains_same_bug_and_preserves_input PASSED [ 68%]
+tests/test_minimizer.py::MinimizerTests::test_single_deletion_after_block_reduction PASSED [ 70%]
+tests/test_plot_coverage.py::CoveragePlotTests::test_agg_png_metadata_empty_coverage_and_figure_cleanup PASSED [ 71%]
+tests/test_plot_coverage.py::CoveragePlotTests::test_cli_headless_with_interactive_backend_requested PASSED [ 72%]
+tests/test_plot_coverage.py::CoveragePlotTests::test_explicit_index_selection_for_ambiguous_csv PASSED [ 74%]
+tests/test_plot_coverage.py::CoveragePlotTests::test_provenance_labels_and_exact_recorded_values PASSED [ 75%]
+tests/test_plot_coverage.py::CoveragePlotTests::test_rejects_bad_columns_numbers_order_and_provenance 
+tests/test_plot_coverage.py::CoveragePlotTests::test_rejects_bad_columns_numbers_order_and_provenance PASSED [ 76%]
+tests/test_plot_coverage.py::CoveragePlotTests::test_seed_metadata_requires_one_recorded_seed PASSED [ 77%]
+tests/test_qemu_runner.py::QemuRunnerTests::test_commands_prompts_merged_logs_and_clean_exit PASSED [ 79%]
+tests/test_qemu_runner.py::QemuRunnerTests::test_extract_only_labelled_hex_pcs PASSED [ 80%]
+tests/test_qemu_runner.py::QemuRunnerTests::test_premature_exit_and_large_output PASSED [ 81%]
+tests/test_qemu_runner.py::QemuRunnerTests::test_reject_invalid_options_before_launch 
+tests/test_qemu_runner.py::QemuRunnerTests::test_reject_invalid_options_before_launch PASSED [ 83%]
+tests/test_qemu_runner.py::QemuRunnerTests::test_timeout_captures_partial_log PASSED [ 84%]
+tests/test_qemu_runner.py::QemuRunnerTests::test_timeout_kills_unresponsive_process PASSED [ 85%]
+tests/test_runner_interfaces.py::RunnerInterfaceTests::test_adapter_private_scenarios_and_failure_reporting PASSED [ 87%]
+tests/test_runner_interfaces.py::RunnerInterfaceTests::test_adapter_validation_precedes_build 
+tests/test_runner_interfaces.py::RunnerInterfaceTests::test_adapter_validation_precedes_build PASSED [ 88%]
+tests/test_runner_interfaces.py::RunnerInterfaceTests::test_build_and_mkfs_timeouts_are_infrastructure_errors PASSED [ 89%]
+tests/test_runner_interfaces.py::RunnerInterfaceTests::test_build_failure_does_not_mark_adapter_prepared PASSED [ 90%]
+tests/test_runner_interfaces.py::RunnerInterfaceTests::test_encoder_rejects_malformed_and_oversized_scenarios 
+tests/test_runner_interfaces.py::RunnerInterfaceTests::test_encoder_rejects_malformed_and_oversized_scenarios PASSED [ 92%]
+tests/test_runner_interfaces.py::RunnerInterfaceTests::test_low_level_bad_configuration_never_launches 
+tests/test_runner_interfaces.py::RunnerInterfaceTests::test_low_level_bad_configuration_never_launches PASSED [ 93%]
+tests/test_runner_interfaces.py::RunnerInterfaceTests::test_mixed_origins_and_runner_failures_not_saved_as_cases PASSED [ 94%]
+tests/test_runner_interfaces.py::RunnerInterfaceTests::test_replay_cannot_mislabel_qemu_cases_as_simulation PASSED [ 96%]
+tests/test_runner_interfaces.py::RunnerInterfaceTests::test_shared_result_type_and_explicit_provenance PASSED [ 97%]
+tests/test_runner_interfaces.py::RunnerInterfaceTests::test_simulated_campaign_metadata_and_existing_cases_preserved PASSED [ 98%]
+tests/test_runner_interfaces.py::RunnerInterfaceTests::test_zero_iteration_campaign_and_bad_configuration 
+tests/test_runner_interfaces.py::RunnerInterfaceTests::test_zero_iteration_campaign_and_bad_configuration PASSED [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:88
+.venv/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:88
+.venv/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:88
+.venv/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:88
+.venv/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:88
+.venv/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:88
+  /home/doancuong/HeDieuHanh/xv6-riscv/.venv/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:88: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+.venv/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:92
+.venv/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:92
+.venv/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:92
+.venv/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:92
+.venv/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:92
+.venv/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:92
+  /home/doancuong/HeDieuHanh/xv6-riscv/.venv/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:92: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+.venv/lib/python3.10/site-packages/matplotlib/_mathtext.py:45
+  /home/doancuong/HeDieuHanh/xv6-riscv/.venv/lib/python3.10/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============= 77 passed, 13 warnings, 227 subtests passed in 3.65s =============

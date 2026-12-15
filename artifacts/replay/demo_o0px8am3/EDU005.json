@@ -1,0 +1,12 @@
+{
+  "expected_diagnostic": "EDU005 resource imbalance allocated=2 released=1 expected_delta=0 outstanding=1",
+  "failure_identity_preserved": true,
+  "fixture_id": "EDU005",
+  "kernel_bug_reproduction": false,
+  "observed_diagnostic": "EDU005 resource imbalance allocated=2 released=1 expected_delta=0 outstanding=1",
+  "origin": "synthetic_fixture",
+  "original_length": 7,
+  "reduced_length": 1,
+  "repetitions_per_sequence": 3,
+  "status": "PASS"
+}

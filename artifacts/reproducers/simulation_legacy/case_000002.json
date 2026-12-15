@@ -1,0 +1,19 @@
+{
+  "seed": 42,
+  "iter": 10,
+  "case_id": "pipe_then_negative_read",
+  "original_length": 32,
+  "operations": [
+    {
+      "name": "pipe",
+      "args": []
+    },
+    {
+      "name": "read",
+      "args": [
+        0,
+        -1
+      ]
+    }
+  ]
+}

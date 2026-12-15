@@ -1,0 +1,65 @@
+{
+  "coverage": [
+    "0000000080004216->000000008000427a",
+    "000000008000427a->000000008000428a"
+  ],
+  "case_id": null,
+  "status": "completed",
+  "stdout": "\nxv6 kernel is booting\n\ninit: starting sh\n$ fuzzexec scenario\n\nFUZZ_OP index=0 code=6\nKCOV_HIT pid=4 op=0 index=0 pc=0x00000000800041d4\n\nKCOV_BEGIN pid=4 op=0 count=1 dropped=0\nKCOV_PC index=0 pc=0x00000000800041d4\nKCOV_END\nFUZZ_RET index=0 value=5\n\nFUZZ_OP index=1 code=8\nKCOV_HIT pid=4 op=1 index=0 pc=0x0000000080004216\nKCOV_HIT pid=4 op=1 index=1 pc=0x000000008000427a\nKCOV_HIT pid=4 op=1 index=2 pc=0x000000008000428a\n\nKCOV_BEGIN pid=4 op=1 count=3 dropped=0\nKCOV_PC index=0 pc=0x0000000080004216\nKCOV_PC index=1 pc=0x000000008000427a\nKCOV_PC index=2 pc=0x000000008000428a\nKCOV_END\nFUZZ_RET index=1 value=212992\n\nFUZZ_DONE status=0\nQEMU: Terminated\n\r",
+  "exit_code": 0,
+  "guest_exit": 0,
+  "timed_out": false,
+  "panic": null,
+  "traces": [
+    {
+      "pid": 4,
+      "operation": 0,
+      "pcs": [
+        2147500500
+      ],
+      "complete": true,
+      "dropped": 0
+    },
+    {
+      "pid": 4,
+      "operation": 1,
+      "pcs": [
+        2147500566,
+        2147500666,
+        2147500682
+      ],
+      "complete": true,
+      "dropped": 0
+    }
+  ],
+  "returns": [
+    [
+      0,
+      5
+    ],
+    [
+      1,
+      212992
+    ]
+  ],
+  "pcs": [
+    2147500500,
+    2147500566,
+    2147500666,
+    2147500682
+  ],
+  "origin": "qemu",
+  "coverage_kind": "selected_hook_transitions",
+  "operations": [
+    {
+      "name": "fork",
+      "args": []
+    },
+    {
+      "name": "sbrk",
+      "args": [
+        0
+      ]
+    }
+  ]
+}
