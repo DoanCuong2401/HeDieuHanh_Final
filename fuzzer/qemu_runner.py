@@ -83,6 +83,7 @@ def run_qemu(
     disk_image: str | Path = "fs.img",
     cpus: int = 1,
     stop_pattern: bytes | None = None,
+    on_output=None,
 ) -> QemuResult:
     """Send newline-separated shell commands, waiting for each shell prompt.
 
@@ -96,6 +97,8 @@ def run_qemu(
     ValueError. No host shell is used.
     """
     timeout = positive_timeout(timeout)
+    if on_output is not None and not callable(on_output):
+        raise ValueError("on_output must be callable")
     shutdown_timeout = positive_timeout(shutdown_timeout, "shutdown_timeout")
     executable_name(qemu_binary)
     if type(cpus) is not int or not 1 <= cpus <= 8:
@@ -167,6 +170,8 @@ def run_qemu(
                     if not chunk:
                         break
                     output.extend(chunk)
+                    if on_output is not None:
+                        on_output(chunk.decode("utf-8", errors="replace"))
                     if next_command and stop_regex is not None and stop_regex.search(output):
                         try:
                             process.stdin.write(b"\x01x")

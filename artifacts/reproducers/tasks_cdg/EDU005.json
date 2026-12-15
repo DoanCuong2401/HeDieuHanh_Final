@@ -1,0 +1,107 @@
+{
+  "actual_diagnostic_result": {
+    "detected": true,
+    "diagnostic": "EDU005 resource imbalance allocated=2 released=1 expected_delta=0 outstanding=1",
+    "fixture_id": "EDU005",
+    "origin": "synthetic_fixture"
+  },
+  "expected_diagnostic": "EDU005 resource imbalance allocated=2 released=1 expected_delta=0 outstanding=1",
+  "expected_diagnostic_category": "resource_accounting_imbalance",
+  "fixture_id": "EDU005",
+  "observed_diagnostic": "EDU005 resource imbalance allocated=2 released=1 expected_delta=0 outstanding=1",
+  "origin": "synthetic_fixture",
+  "original_length": 7,
+  "original_sequence": [
+    {
+      "args": [],
+      "name": "noop"
+    },
+    {
+      "args": [],
+      "name": "noop"
+    },
+    {
+      "args": [
+        "EDU005"
+      ],
+      "name": "fixture"
+    },
+    {
+      "args": [],
+      "name": "noop"
+    },
+    {
+      "args": [
+        "EDU001"
+      ],
+      "name": "fixture"
+    },
+    {
+      "args": [],
+      "name": "noop"
+    },
+    {
+      "args": [],
+      "name": "noop"
+    }
+  ],
+  "record_type": "educational_fixture_minimization",
+  "reduced_length": 1,
+  "reduced_sequence": [
+    {
+      "args": [
+        "EDU005"
+      ],
+      "name": "fixture"
+    }
+  ],
+  "reduction_percentage": 85.714286,
+  "reproducibility": {
+    "deterministic": true,
+    "failure_identity_preserved": true,
+    "one_deletion_minimal": true,
+    "original_observations": [
+      {
+        "detected": true,
+        "diagnostic": "EDU005 resource imbalance allocated=2 released=1 expected_delta=0 outstanding=1",
+        "fixture_id": "EDU005",
+        "origin": "synthetic_fixture"
+      },
+      {
+        "detected": true,
+        "diagnostic": "EDU005 resource imbalance allocated=2 released=1 expected_delta=0 outstanding=1",
+        "fixture_id": "EDU005",
+        "origin": "synthetic_fixture"
+      },
+      {
+        "detected": true,
+        "diagnostic": "EDU005 resource imbalance allocated=2 released=1 expected_delta=0 outstanding=1",
+        "fixture_id": "EDU005",
+        "origin": "synthetic_fixture"
+      }
+    ],
+    "reduced_observations": [
+      {
+        "detected": true,
+        "diagnostic": "EDU005 resource imbalance allocated=2 released=1 expected_delta=0 outstanding=1",
+        "fixture_id": "EDU005",
+        "origin": "synthetic_fixture"
+      },
+      {
+        "detected": true,
+        "diagnostic": "EDU005 resource imbalance allocated=2 released=1 expected_delta=0 outstanding=1",
+        "fixture_id": "EDU005",
+        "origin": "synthetic_fixture"
+      },
+      {
+        "detected": true,
+        "diagnostic": "EDU005 resource imbalance allocated=2 released=1 expected_delta=0 outstanding=1",
+        "fixture_id": "EDU005",
+        "origin": "synthetic_fixture"
+      }
+    ],
+    "repetitions_per_sequence": 3,
+    "status": "PASS"
+  },
+  "schema_version": 1
+}

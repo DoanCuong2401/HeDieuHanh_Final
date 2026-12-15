@@ -1,0 +1,79 @@
+{
+  "origin": "synthetic_fixture",
+  "fixture_id": "EDU004",
+  "input_data": [
+    {
+      "name": "fixture",
+      "args": [
+        "EDU004"
+      ]
+    }
+  ],
+  "saved_record": "artifacts/reproducers/tasks_cdg/EDU004.json",
+  "expected_result": {
+    "fixture_id": "EDU004",
+    "diagnostic": "EDU004 checked multiplication overflow count=9223372036854775809 size=2"
+  },
+  "runs": [
+    {
+      "run": 1,
+      "execution_status": "PASS",
+      "exit_code": 0,
+      "actual_result": {
+        "expected_diagnostic": "EDU004 checked multiplication overflow count=9223372036854775809 size=2",
+        "failure_identity_preserved": true,
+        "fixture_id": "EDU004",
+        "kernel_bug_reproduction": false,
+        "observed_diagnostic": "EDU004 checked multiplication overflow count=9223372036854775809 size=2",
+        "origin": "synthetic_fixture",
+        "original_length": 7,
+        "reduced_length": 1,
+        "repetitions_per_sequence": 3,
+        "status": "PASS"
+      },
+      "stdout": "{\n  \"expected_diagnostic\": \"EDU004 checked multiplication overflow count=9223372036854775809 size=2\",\n  \"failure_identity_preserved\": true,\n  \"fixture_id\": \"EDU004\",\n  \"kernel_bug_reproduction\": false,\n  \"observed_diagnostic\": \"EDU004 checked multiplication overflow count=9223372036854775809 size=2\",\n  \"origin\": \"synthetic_fixture\",\n  \"original_length\": 7,\n  \"reduced_length\": 1,\n  \"repetitions_per_sequence\": 3,\n  \"status\": \"PASS\"\n}\nSynthetic fixture replay only; not actual kernel bug reproduction.\n",
+      "stderr": ""
+    },
+    {
+      "run": 2,
+      "execution_status": "PASS",
+      "exit_code": 0,
+      "actual_result": {
+        "expected_diagnostic": "EDU004 checked multiplication overflow count=9223372036854775809 size=2",
+        "failure_identity_preserved": true,
+        "fixture_id": "EDU004",
+        "kernel_bug_reproduction": false,
+        "observed_diagnostic": "EDU004 checked multiplication overflow count=9223372036854775809 size=2",
+        "origin": "synthetic_fixture",
+        "original_length": 7,
+        "reduced_length": 1,
+        "repetitions_per_sequence": 3,
+        "status": "PASS"
+      },
+      "stdout": "{\n  \"expected_diagnostic\": \"EDU004 checked multiplication overflow count=9223372036854775809 size=2\",\n  \"failure_identity_preserved\": true,\n  \"fixture_id\": \"EDU004\",\n  \"kernel_bug_reproduction\": false,\n  \"observed_diagnostic\": \"EDU004 checked multiplication overflow count=9223372036854775809 size=2\",\n  \"origin\": \"synthetic_fixture\",\n  \"original_length\": 7,\n  \"reduced_length\": 1,\n  \"repetitions_per_sequence\": 3,\n  \"status\": \"PASS\"\n}\nSynthetic fixture replay only; not actual kernel bug reproduction.\n",
+      "stderr": ""
+    },
+    {
+      "run": 3,
+      "execution_status": "PASS",
+      "exit_code": 0,
+      "actual_result": {
+        "expected_diagnostic": "EDU004 checked multiplication overflow count=9223372036854775809 size=2",
+        "failure_identity_preserved": true,
+        "fixture_id": "EDU004",
+        "kernel_bug_reproduction": false,
+        "observed_diagnostic": "EDU004 checked multiplication overflow count=9223372036854775809 size=2",
+        "origin": "synthetic_fixture",
+        "original_length": 7,
+        "reduced_length": 1,
+        "repetitions_per_sequence": 3,
+        "status": "PASS"
+      },
+      "stdout": "{\n  \"expected_diagnostic\": \"EDU004 checked multiplication overflow count=9223372036854775809 size=2\",\n  \"failure_identity_preserved\": true,\n  \"fixture_id\": \"EDU004\",\n  \"kernel_bug_reproduction\": false,\n  \"observed_diagnostic\": \"EDU004 checked multiplication overflow count=9223372036854775809 size=2\",\n  \"origin\": \"synthetic_fixture\",\n  \"original_length\": 7,\n  \"reduced_length\": 1,\n  \"repetitions_per_sequence\": 3,\n  \"status\": \"PASS\"\n}\nSynthetic fixture replay only; not actual kernel bug reproduction.\n",
+      "stderr": ""
+    }
+  ],
+  "reproducibility_status": "PASS",
+  "failure_identity_preserved": true,
+  "kernel_bug_reproduction": false
+}

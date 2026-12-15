@@ -15,6 +15,15 @@ from scripts.plot_coverage import load_coverage, plot_coverage
 
 
 class CoveragePlotTests(unittest.TestCase):
+    def test_seed_metadata_requires_one_recorded_seed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "seed.csv"
+            path.write_text("iter,total_cov_edges,origin,coverage_kind,seed\n0,0,simulation,synthetic_labels,42\n1,3,simulation,synthetic_labels,42\n")
+            self.assertEqual(load_coverage(path).seed, 42)
+            path.write_text(path.read_text().replace("1,3,simulation,synthetic_labels,42", "1,3,simulation,synthetic_labels,43"))
+            with self.assertRaises(ValueError):
+                load_coverage(path)
+
     def test_provenance_labels_and_exact_recorded_values(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "input.csv"

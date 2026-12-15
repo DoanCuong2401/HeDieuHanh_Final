@@ -1,0 +1,79 @@
+{
+  "origin": "synthetic_fixture",
+  "fixture_id": "EDU005",
+  "input_data": [
+    {
+      "name": "fixture",
+      "args": [
+        "EDU005"
+      ]
+    }
+  ],
+  "saved_record": "artifacts/reproducers/tasks_cdg/EDU005.json",
+  "expected_result": {
+    "fixture_id": "EDU005",
+    "diagnostic": "EDU005 resource imbalance allocated=2 released=1 expected_delta=0 outstanding=1"
+  },
+  "runs": [
+    {
+      "run": 1,
+      "execution_status": "PASS",
+      "exit_code": 0,
+      "actual_result": {
+        "expected_diagnostic": "EDU005 resource imbalance allocated=2 released=1 expected_delta=0 outstanding=1",
+        "failure_identity_preserved": true,
+        "fixture_id": "EDU005",
+        "kernel_bug_reproduction": false,
+        "observed_diagnostic": "EDU005 resource imbalance allocated=2 released=1 expected_delta=0 outstanding=1",
+        "origin": "synthetic_fixture",
+        "original_length": 7,
+        "reduced_length": 1,
+        "repetitions_per_sequence": 3,
+        "status": "PASS"
+      },
+      "stdout": "{\n  \"expected_diagnostic\": \"EDU005 resource imbalance allocated=2 released=1 expected_delta=0 outstanding=1\",\n  \"failure_identity_preserved\": true,\n  \"fixture_id\": \"EDU005\",\n  \"kernel_bug_reproduction\": false,\n  \"observed_diagnostic\": \"EDU005 resource imbalance allocated=2 released=1 expected_delta=0 outstanding=1\",\n  \"origin\": \"synthetic_fixture\",\n  \"original_length\": 7,\n  \"reduced_length\": 1,\n  \"repetitions_per_sequence\": 3,\n  \"status\": \"PASS\"\n}\nSynthetic fixture replay only; not actual kernel bug reproduction.\n",
+      "stderr": ""
+    },
+    {
+      "run": 2,
+      "execution_status": "PASS",
+      "exit_code": 0,
+      "actual_result": {
+        "expected_diagnostic": "EDU005 resource imbalance allocated=2 released=1 expected_delta=0 outstanding=1",
+        "failure_identity_preserved": true,
+        "fixture_id": "EDU005",
+        "kernel_bug_reproduction": false,
+        "observed_diagnostic": "EDU005 resource imbalance allocated=2 released=1 expected_delta=0 outstanding=1",
+        "origin": "synthetic_fixture",
+        "original_length": 7,
+        "reduced_length": 1,
+        "repetitions_per_sequence": 3,
+        "status": "PASS"
+      },
+      "stdout": "{\n  \"expected_diagnostic\": \"EDU005 resource imbalance allocated=2 released=1 expected_delta=0 outstanding=1\",\n  \"failure_identity_preserved\": true,\n  \"fixture_id\": \"EDU005\",\n  \"kernel_bug_reproduction\": false,\n  \"observed_diagnostic\": \"EDU005 resource imbalance allocated=2 released=1 expected_delta=0 outstanding=1\",\n  \"origin\": \"synthetic_fixture\",\n  \"original_length\": 7,\n  \"reduced_length\": 1,\n  \"repetitions_per_sequence\": 3,\n  \"status\": \"PASS\"\n}\nSynthetic fixture replay only; not actual kernel bug reproduction.\n",
+      "stderr": ""
+    },
+    {
+      "run": 3,
+      "execution_status": "PASS",
+      "exit_code": 0,
+      "actual_result": {
+        "expected_diagnostic": "EDU005 resource imbalance allocated=2 released=1 expected_delta=0 outstanding=1",
+        "failure_identity_preserved": true,
+        "fixture_id": "EDU005",
+        "kernel_bug_reproduction": false,
+        "observed_diagnostic": "EDU005 resource imbalance allocated=2 released=1 expected_delta=0 outstanding=1",
+        "origin": "synthetic_fixture",
+        "original_length": 7,
+        "reduced_length": 1,
+        "repetitions_per_sequence": 3,
+        "status": "PASS"
+      },
+      "stdout": "{\n  \"expected_diagnostic\": \"EDU005 resource imbalance allocated=2 released=1 expected_delta=0 outstanding=1\",\n  \"failure_identity_preserved\": true,\n  \"fixture_id\": \"EDU005\",\n  \"kernel_bug_reproduction\": false,\n  \"observed_diagnostic\": \"EDU005 resource imbalance allocated=2 released=1 expected_delta=0 outstanding=1\",\n  \"origin\": \"synthetic_fixture\",\n  \"original_length\": 7,\n  \"reduced_length\": 1,\n  \"repetitions_per_sequence\": 3,\n  \"status\": \"PASS\"\n}\nSynthetic fixture replay only; not actual kernel bug reproduction.\n",
+      "stderr": ""
+    }
+  ],
+  "reproducibility_status": "PASS",
+  "failure_identity_preserved": true,
+  "kernel_bug_reproduction": false
+}

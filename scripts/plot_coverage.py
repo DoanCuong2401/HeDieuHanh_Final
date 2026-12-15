@@ -12,6 +12,7 @@ from dataclasses import dataclass
 import math
 from pathlib import Path
 import re
+import shutil
 
 import matplotlib
 
@@ -29,6 +30,7 @@ class CoverageData:
     coverage_kind: str
     title: str
     ylabel: str
+    seed: int | None = None
 
 
 def _integer(value: str, column: str, line: int) -> int:
@@ -43,6 +45,7 @@ def load_coverage(input_path: Path, *, index_column: str | None = None) -> Cover
     indices, counts = [], []
     origin, kind = "unverified", "unverified"
     previous_elapsed, previous_cases = -1.0, -1
+    seed = None
     with Path(input_path).open(newline="", encoding="utf-8-sig") as stream:
         reader = csv.DictReader(stream)
         fields = reader.fieldnames or []
@@ -66,6 +69,13 @@ def load_coverage(input_path: Path, *, index_column: str | None = None) -> Cover
                 raise ValueError(f"line {line}: CSV row has a different column count")
             index = _integer(row[index_column], index_column, line)
             count = _integer(row["total_cov_edges"], "total_cov_edges", line)
+            if "seed" in fields:
+                if re.fullmatch(r"-?[0-9]+", row["seed"].strip()) is None:
+                    raise ValueError(f"line {line}: seed must be an integer")
+                current_seed = int(row["seed"])
+                if indices and current_seed != seed:
+                    raise ValueError("mixed seeds cannot share one curve")
+                seed = current_seed
             if indices and index <= indices[-1]:
                 raise ValueError(f"line {line}: indices must be strictly increasing")
             if counts and count < counts[-1]:
@@ -101,7 +111,7 @@ def load_coverage(input_path: Path, *, index_column: str | None = None) -> Cover
         "unverified": ("Reported Coverage Counts — Unverified Provenance", "Cumulative reported count (unverified)"),
     }
     title, ylabel = labels[origin]
-    return CoverageData(tuple(indices), tuple(counts), index_column, origin, kind, title, ylabel)
+    return CoverageData(tuple(indices), tuple(counts), index_column, origin, kind, title, ylabel, seed)
 
 
 def plot_coverage(input_path: Path, output_path: Path, *, index_column: str | None = None) -> CoverageData:
@@ -115,6 +125,9 @@ def plot_coverage(input_path: Path, output_path: Path, *, index_column: str | No
         # convention, not interpolation, smoothing or invented measurements.
         ax.step(data.indices, data.counts, where="post", linewidth=1.8, marker="o", markersize=3)
         ax.set_title(data.title)
+        ax.text(0.02, 0.96, f"mode={data.origin}; final unique entries={data.counts[-1]}"
+                + (f"; seed={data.seed}" if data.seed is not None else "; seed=N/A (not recorded)"),
+                transform=ax.transAxes, va="top", fontsize=8)
         ax.set_xlabel("Iteration" if data.index_column == "iter" else "Workload index")
         ax.set_ylabel(data.ylabel)
         ax.xaxis.set_major_locator(MaxNLocator(integer=True))
@@ -140,9 +153,16 @@ def main() -> None:
     parser.add_argument("--output", type=Path,
                         default=Path("artifacts/coverage/simulation/coverage_growth.png"))
     parser.add_argument("--index-column", choices=("iter", "workload_index"))
+    parser.add_argument("--csv-output", type=Path, help="export the validated source CSV unchanged")
     options = parser.parse_args()
     try:
-        plot_coverage(options.input, options.output, index_column=options.index_column)
+        if options.csv_output is not None and options.csv_output.resolve() in (options.input.resolve(), options.output.resolve()):
+            raise ValueError("CSV export must differ from input and PNG output")
+        data = plot_coverage(options.input, options.output, index_column=options.index_column)
+        if options.csv_output is not None:
+            options.csv_output.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(options.input, options.csv_output)
+        print(f"mode={data.origin} final_unique_entries={data.counts[-1]} seed={data.seed}")
     except (OSError, ValueError) as error:
         parser.error(str(error))
 

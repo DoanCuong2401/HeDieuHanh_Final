@@ -1,0 +1,18 @@
+{
+  "seed": 42,
+  "iter": 1,
+  "case_id": "fork_then_negative_sbrk",
+  "original_length": 32,
+  "operations": [
+    {
+      "name": "fork",
+      "args": []
+    },
+    {
+      "name": "sbrk",
+      "args": [
+        -1
+      ]
+    }
+  ]
+}

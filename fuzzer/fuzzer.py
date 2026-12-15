@@ -136,11 +136,11 @@ def run(
     with log.open("w", newline="", encoding="utf-8") as stream:
         writer = csv.writer(stream)
         writer.writerow(("iter", "elapsed_sec", "total_cov_edges", "unique_cases_found",
-                         "origin", "coverage_kind"))
+                         "origin", "coverage_kind", "seed"))
 
         def write_progress(iteration: int) -> None:
             writer.writerow((iteration, f"{monotonic() - started:.6f}",
-                             len(seen_coverage), len(seen_cases), origin, kinds[origin]))
+                             len(seen_coverage), len(seen_cases), origin, kinds[origin], seed))
             stream.flush()
 
         write_progress(0)

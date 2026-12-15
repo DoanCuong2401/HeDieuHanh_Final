@@ -99,9 +99,16 @@ def run_demo(output_parent: Path, *, build: bool = True, measure: bool = True,
         disk_hash = _hash(ROOT / "fs.img")
         stage = "normal workloads"
         print("[normal] QEMU snapshot, 3 harts: ls; echo hello; forktest; usertests -q", flush=True)
-        normal = run_qemu(NORMAL_COMMANDS, cwd=ROOT, timeout=normal_timeout, cpus=3)
+        normal = run_qemu(NORMAL_COMMANDS, cwd=ROOT, timeout=normal_timeout, cpus=3,
+                          on_output=lambda chunk: print(chunk, end="", flush=True))
         (paths["logs"] / "normal_console.log").write_text(normal.stdout, encoding="utf-8")
         text = normal.stdout.replace("\r", "")
+        segments = re.split(r"(?m)^test ", text)[1:]
+        completed = sum(bool(re.search(r"(?:^|\s)OK(?:\s|$)", segment)) for segment in segments)
+        summary["completed_guest_test_count"] = completed
+        summary["started_guest_test_count"] = len(segments)
+        print(f"[progress] guest tests completed={completed} started={len(segments)}", flush=True)
+        summary["timeouts"] = {"normal_seconds": normal_timeout, "measured_seconds_per_run": coverage_timeout}
         checks = {
             "ls_readme_observed": bool(re.search(r"^README\s+2\s+\d+\s+\d+\s*$", text, re.MULTILINE)),
             "echo_hello_observed": bool(re.search(r"^hello$", text, re.MULTILINE)),
@@ -114,7 +121,6 @@ def run_demo(output_parent: Path, *, build: bool = True, measure: bool = True,
                              "qemu_exit": normal.exit_code, "timed_out": normal.timed_out,
                              "checks": checks, "coverage": None,
                              "coverage_note": "Normal kernel has no compiler coverage export; trap PCs are diagnostics only."}
-        print(normal.stdout, flush=True)
         if not normal_ok:
             raise RuntimeError("normal workload checks failed; inspect normal_console.log")
 

@@ -19,47 +19,51 @@ class FixtureResult:
     origin: str = "synthetic_fixture"
 
 
-def _poison() -> FixtureResult:
+def _poison(fault: bool) -> FixtureResult:
     memory = bytearray([0xDF] * 64)
-    memory[63] = 0  # Owned mock bytes, not freed memory.
+    if fault:
+        memory[63] = 0  # Owned mock bytes, not freed memory.
     mismatch = next((i for i, value in enumerate(memory) if value != 0xDF), None)
-    return FixtureResult("EDU001", mismatch == 63,
-                         f"EDU001 mock poison mismatch offset={mismatch} expected=0xdf observed=0x00")
+    return FixtureResult("EDU001", mismatch is not None,
+                         f"EDU001 mock poison mismatch offset={mismatch} expected=0xdf observed=0x00" if mismatch is not None else "")
 
 
-def _bounds() -> FixtureResult:
+def _bounds(fault: bool) -> FixtureResult:
     buffer = bytearray(64)
-    requested = 65
+    requested = 65 if fault else 64
     rejected = requested > len(buffer)
     # Validation only: never perform an out-of-bounds read/write.
     return FixtureResult("EDU002", rejected and buffer == bytearray(64),
-                         "EDU002 mock bounds rejected requested=65 capacity=64")
+                         "EDU002 mock bounds rejected requested=65 capacity=64" if rejected else "")
 
 
-def _duplicate_release() -> FixtureResult:
+def _duplicate_release(fault: bool) -> FixtureResult:
     outstanding = {"mock-resource"}
-    outstanding.remove("mock-resource")
+    if fault:
+        outstanding.remove("mock-resource")
     duplicate = "mock-resource" not in outstanding
+    if not duplicate:
+        outstanding.remove("mock-resource")  # Valid first bookkeeping release.
     # No second remove and no OS resource release.
     return FixtureResult("EDU003", duplicate,
-                         "EDU003 duplicate release rejected resource=mock-resource")
+                         "EDU003 duplicate release rejected resource=mock-resource" if duplicate else "")
 
 
-def _arithmetic() -> FixtureResult:
+def _arithmetic(fault: bool) -> FixtureResult:
     maximum = (1 << 64) - 1
-    count, element_size = (1 << 63) + 1, 2
+    count, element_size = ((1 << 63) + 1 if fault else maximum // 2), 2
     overflow = count > maximum // element_size
     # Check before multiplying or allocating; Python integers cannot wrap.
     return FixtureResult("EDU004", overflow,
-                         "EDU004 checked multiplication overflow count=9223372036854775809 size=2")
+                         "EDU004 checked multiplication overflow count=9223372036854775809 size=2" if overflow else "")
 
 
-def _imbalance() -> FixtureResult:
-    allocated, released, expected = 2, 1, 0
+def _imbalance(fault: bool) -> FixtureResult:
+    allocated, released, expected = 2, (1 if fault else 2), 0
     imbalance = allocated - released != expected
     # Integers model bookkeeping only; no resource is actually leaked.
     return FixtureResult("EDU005", imbalance,
-                         "EDU005 resource imbalance allocated=2 released=1 expected_delta=0 outstanding=1")
+                         "EDU005 resource imbalance allocated=2 released=1 expected_delta=0 outstanding=1" if imbalance else "")
 
 
 FIXTURE_IDS = ("EDU001", "EDU002", "EDU003", "EDU004", "EDU005")
@@ -73,12 +77,18 @@ EXPECTED_DIAGNOSTICS = MappingProxyType({
 _CHECKS = dict(zip(FIXTURE_IDS, (_poison, _bounds, _duplicate_release, _arithmetic, _imbalance)))
 
 
-def run_fixture(fixture_id: str, *, enabled: bool = False) -> FixtureResult:
+def run_fixture(fixture_id: str, *, enabled: bool = False, fault: bool = True) -> FixtureResult:
+    """Run local mock checks; fault=False exercises valid control operations.
+
+    Both modes require explicit enablement. Neither mode invokes guest code.
+    """
     if enabled is not True:
         raise ValueError("synthetic fixtures are disabled; explicitly set enabled=True")
     if not isinstance(fixture_id, str) or fixture_id not in _CHECKS:
         raise ValueError("unknown synthetic fixture ID")
-    return _CHECKS[fixture_id]()
+    if type(fault) is not bool:
+        raise ValueError("fault must be bool")
+    return _CHECKS[fixture_id](fault)
 
 
 def main() -> None:

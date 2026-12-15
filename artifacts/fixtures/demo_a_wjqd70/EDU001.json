@@ -1,0 +1,6 @@
+{
+  "detected": true,
+  "diagnostic": "EDU001 mock poison mismatch offset=63 expected=0xdf observed=0x00",
+  "fixture_id": "EDU001",
+  "origin": "synthetic_fixture"
+}

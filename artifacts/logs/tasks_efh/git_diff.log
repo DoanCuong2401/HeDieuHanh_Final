@@ -1,0 +1,293 @@
+diff --git a/fuzzer/educational_fixtures.py b/fuzzer/educational_fixtures.py
+index f430849..719e941 100644
+--- a/fuzzer/educational_fixtures.py
++++ b/fuzzer/educational_fixtures.py
+@@ -19,47 +19,51 @@ class FixtureResult:
+     origin: str = "synthetic_fixture"
+ 
+ 
+-def _poison() -> FixtureResult:
++def _poison(fault: bool) -> FixtureResult:
+     memory = bytearray([0xDF] * 64)
+-    memory[63] = 0  # Owned mock bytes, not freed memory.
++    if fault:
++        memory[63] = 0  # Owned mock bytes, not freed memory.
+     mismatch = next((i for i, value in enumerate(memory) if value != 0xDF), None)
+-    return FixtureResult("EDU001", mismatch == 63,
+-                         f"EDU001 mock poison mismatch offset={mismatch} expected=0xdf observed=0x00")
++    return FixtureResult("EDU001", mismatch is not None,
++                         f"EDU001 mock poison mismatch offset={mismatch} expected=0xdf observed=0x00" if mismatch is not None else "")
+ 
+ 
+-def _bounds() -> FixtureResult:
++def _bounds(fault: bool) -> FixtureResult:
+     buffer = bytearray(64)
+-    requested = 65
++    requested = 65 if fault else 64
+     rejected = requested > len(buffer)
+     # Validation only: never perform an out-of-bounds read/write.
+     return FixtureResult("EDU002", rejected and buffer == bytearray(64),
+-                         "EDU002 mock bounds rejected requested=65 capacity=64")
++                         "EDU002 mock bounds rejected requested=65 capacity=64" if rejected else "")
+ 
+ 
+-def _duplicate_release() -> FixtureResult:
++def _duplicate_release(fault: bool) -> FixtureResult:
+     outstanding = {"mock-resource"}
+-    outstanding.remove("mock-resource")
++    if fault:
++        outstanding.remove("mock-resource")
+     duplicate = "mock-resource" not in outstanding
++    if not duplicate:
++        outstanding.remove("mock-resource")  # Valid first bookkeeping release.
+     # No second remove and no OS resource release.
+     return FixtureResult("EDU003", duplicate,
+-                         "EDU003 duplicate release rejected resource=mock-resource")
++                         "EDU003 duplicate release rejected resource=mock-resource" if duplicate else "")
+ 
+ 
+-def _arithmetic() -> FixtureResult:
++def _arithmetic(fault: bool) -> FixtureResult:
+     maximum = (1 << 64) - 1
+-    count, element_size = (1 << 63) + 1, 2
++    count, element_size = ((1 << 63) + 1 if fault else maximum // 2), 2
+     overflow = count > maximum // element_size
+     # Check before multiplying or allocating; Python integers cannot wrap.
+     return FixtureResult("EDU004", overflow,
+-                         "EDU004 checked multiplication overflow count=9223372036854775809 size=2")
++                         "EDU004 checked multiplication overflow count=9223372036854775809 size=2" if overflow else "")
+ 
+ 
+-def _imbalance() -> FixtureResult:
+-    allocated, released, expected = 2, 1, 0
++def _imbalance(fault: bool) -> FixtureResult:
++    allocated, released, expected = 2, (1 if fault else 2), 0
+     imbalance = allocated - released != expected
+     # Integers model bookkeeping only; no resource is actually leaked.
+     return FixtureResult("EDU005", imbalance,
+-                         "EDU005 resource imbalance allocated=2 released=1 expected_delta=0 outstanding=1")
++                         "EDU005 resource imbalance allocated=2 released=1 expected_delta=0 outstanding=1" if imbalance else "")
+ 
+ 
+ FIXTURE_IDS = ("EDU001", "EDU002", "EDU003", "EDU004", "EDU005")
+@@ -73,12 +77,18 @@ EXPECTED_DIAGNOSTICS = MappingProxyType({
+ _CHECKS = dict(zip(FIXTURE_IDS, (_poison, _bounds, _duplicate_release, _arithmetic, _imbalance)))
+ 
+ 
+-def run_fixture(fixture_id: str, *, enabled: bool = False) -> FixtureResult:
++def run_fixture(fixture_id: str, *, enabled: bool = False, fault: bool = True) -> FixtureResult:
++    """Run local mock checks; fault=False exercises valid control operations.
++
++    Both modes require explicit enablement. Neither mode invokes guest code.
++    """
+     if enabled is not True:
+         raise ValueError("synthetic fixtures are disabled; explicitly set enabled=True")
+     if not isinstance(fixture_id, str) or fixture_id not in _CHECKS:
+         raise ValueError("unknown synthetic fixture ID")
+-    return _CHECKS[fixture_id]()
++    if type(fault) is not bool:
++        raise ValueError("fault must be bool")
++    return _CHECKS[fixture_id](fault)
+ 
+ 
+ def main() -> None:
+diff --git a/fuzzer/fuzzer.py b/fuzzer/fuzzer.py
+index 3141e5e..573b319 100644
+--- a/fuzzer/fuzzer.py
++++ b/fuzzer/fuzzer.py
+@@ -136,11 +136,11 @@ def run(
+     with log.open("w", newline="", encoding="utf-8") as stream:
+         writer = csv.writer(stream)
+         writer.writerow(("iter", "elapsed_sec", "total_cov_edges", "unique_cases_found",
+-                         "origin", "coverage_kind"))
++                         "origin", "coverage_kind", "seed"))
+ 
+         def write_progress(iteration: int) -> None:
+             writer.writerow((iteration, f"{monotonic() - started:.6f}",
+-                             len(seen_coverage), len(seen_cases), origin, kinds[origin]))
++                             len(seen_coverage), len(seen_cases), origin, kinds[origin], seed))
+             stream.flush()
+ 
+         write_progress(0)
+diff --git a/fuzzer/qemu_runner.py b/fuzzer/qemu_runner.py
+index a7e279f..a04bd40 100644
+--- a/fuzzer/qemu_runner.py
++++ b/fuzzer/qemu_runner.py
+@@ -83,6 +83,7 @@ def run_qemu(
+     disk_image: str | Path = "fs.img",
+     cpus: int = 1,
+     stop_pattern: bytes | None = None,
++    on_output=None,
+ ) -> QemuResult:
+     """Send newline-separated shell commands, waiting for each shell prompt.
+ 
+@@ -96,6 +97,8 @@ def run_qemu(
+     ValueError. No host shell is used.
+     """
+     timeout = positive_timeout(timeout)
++    if on_output is not None and not callable(on_output):
++        raise ValueError("on_output must be callable")
+     shutdown_timeout = positive_timeout(shutdown_timeout, "shutdown_timeout")
+     executable_name(qemu_binary)
+     if type(cpus) is not int or not 1 <= cpus <= 8:
+@@ -167,6 +170,8 @@ def run_qemu(
+                     if not chunk:
+                         break
+                     output.extend(chunk)
++                    if on_output is not None:
++                        on_output(chunk.decode("utf-8", errors="replace"))
+                     if next_command and stop_regex is not None and stop_regex.search(output):
+                         try:
+                             process.stdin.write(b"\x01x")
+diff --git a/scripts/demo_reliability.py b/scripts/demo_reliability.py
+index 6e8ab77..ae7739e 100644
+--- a/scripts/demo_reliability.py
++++ b/scripts/demo_reliability.py
+@@ -99,9 +99,16 @@ def run_demo(output_parent: Path, *, build: bool = True, measure: bool = True,
+         disk_hash = _hash(ROOT / "fs.img")
+         stage = "normal workloads"
+         print("[normal] QEMU snapshot, 3 harts: ls; echo hello; forktest; usertests -q", flush=True)
+-        normal = run_qemu(NORMAL_COMMANDS, cwd=ROOT, timeout=normal_timeout, cpus=3)
++        normal = run_qemu(NORMAL_COMMANDS, cwd=ROOT, timeout=normal_timeout, cpus=3,
++                          on_output=lambda chunk: print(chunk, end="", flush=True))
+         (paths["logs"] / "normal_console.log").write_text(normal.stdout, encoding="utf-8")
+         text = normal.stdout.replace("\r", "")
++        segments = re.split(r"(?m)^test ", text)[1:]
++        completed = sum(bool(re.search(r"(?:^|\s)OK(?:\s|$)", segment)) for segment in segments)
++        summary["completed_guest_test_count"] = completed
++        summary["started_guest_test_count"] = len(segments)
++        print(f"[progress] guest tests completed={completed} started={len(segments)}", flush=True)
++        summary["timeouts"] = {"normal_seconds": normal_timeout, "measured_seconds_per_run": coverage_timeout}
+         checks = {
+             "ls_readme_observed": bool(re.search(r"^README\s+2\s+\d+\s+\d+\s*$", text, re.MULTILINE)),
+             "echo_hello_observed": bool(re.search(r"^hello$", text, re.MULTILINE)),
+@@ -114,7 +121,6 @@ def run_demo(output_parent: Path, *, build: bool = True, measure: bool = True,
+                              "qemu_exit": normal.exit_code, "timed_out": normal.timed_out,
+                              "checks": checks, "coverage": None,
+                              "coverage_note": "Normal kernel has no compiler coverage export; trap PCs are diagnostics only."}
+-        print(normal.stdout, flush=True)
+         if not normal_ok:
+             raise RuntimeError("normal workload checks failed; inspect normal_console.log")
+ 
+diff --git a/scripts/plot_coverage.py b/scripts/plot_coverage.py
+index e8c3173..81cadee 100644
+--- a/scripts/plot_coverage.py
++++ b/scripts/plot_coverage.py
+@@ -12,6 +12,7 @@ from dataclasses import dataclass
+ import math
+ from pathlib import Path
+ import re
++import shutil
+ 
+ import matplotlib
+ 
+@@ -29,6 +30,7 @@ class CoverageData:
+     coverage_kind: str
+     title: str
+     ylabel: str
++    seed: int | None = None
+ 
+ 
+ def _integer(value: str, column: str, line: int) -> int:
+@@ -43,6 +45,7 @@ def load_coverage(input_path: Path, *, index_column: str | None = None) -> Cover
+     indices, counts = [], []
+     origin, kind = "unverified", "unverified"
+     previous_elapsed, previous_cases = -1.0, -1
++    seed = None
+     with Path(input_path).open(newline="", encoding="utf-8-sig") as stream:
+         reader = csv.DictReader(stream)
+         fields = reader.fieldnames or []
+@@ -66,6 +69,13 @@ def load_coverage(input_path: Path, *, index_column: str | None = None) -> Cover
+                 raise ValueError(f"line {line}: CSV row has a different column count")
+             index = _integer(row[index_column], index_column, line)
+             count = _integer(row["total_cov_edges"], "total_cov_edges", line)
++            if "seed" in fields:
++                if re.fullmatch(r"-?[0-9]+", row["seed"].strip()) is None:
++                    raise ValueError(f"line {line}: seed must be an integer")
++                current_seed = int(row["seed"])
++                if indices and current_seed != seed:
++                    raise ValueError("mixed seeds cannot share one curve")
++                seed = current_seed
+             if indices and index <= indices[-1]:
+                 raise ValueError(f"line {line}: indices must be strictly increasing")
+             if counts and count < counts[-1]:
+@@ -101,7 +111,7 @@ def load_coverage(input_path: Path, *, index_column: str | None = None) -> Cover
+         "unverified": ("Reported Coverage Counts — Unverified Provenance", "Cumulative reported count (unverified)"),
+     }
+     title, ylabel = labels[origin]
+-    return CoverageData(tuple(indices), tuple(counts), index_column, origin, kind, title, ylabel)
++    return CoverageData(tuple(indices), tuple(counts), index_column, origin, kind, title, ylabel, seed)
+ 
+ 
+ def plot_coverage(input_path: Path, output_path: Path, *, index_column: str | None = None) -> CoverageData:
+@@ -115,6 +125,9 @@ def plot_coverage(input_path: Path, output_path: Path, *, index_column: str | No
+         # convention, not interpolation, smoothing or invented measurements.
+         ax.step(data.indices, data.counts, where="post", linewidth=1.8, marker="o", markersize=3)
+         ax.set_title(data.title)
++        ax.text(0.02, 0.96, f"mode={data.origin}; final unique entries={data.counts[-1]}"
++                + (f"; seed={data.seed}" if data.seed is not None else "; seed=N/A (not recorded)"),
++                transform=ax.transAxes, va="top", fontsize=8)
+         ax.set_xlabel("Iteration" if data.index_column == "iter" else "Workload index")
+         ax.set_ylabel(data.ylabel)
+         ax.xaxis.set_major_locator(MaxNLocator(integer=True))
+@@ -140,9 +153,16 @@ def main() -> None:
+     parser.add_argument("--output", type=Path,
+                         default=Path("artifacts/coverage/simulation/coverage_growth.png"))
+     parser.add_argument("--index-column", choices=("iter", "workload_index"))
++    parser.add_argument("--csv-output", type=Path, help="export the validated source CSV unchanged")
+     options = parser.parse_args()
+     try:
+-        plot_coverage(options.input, options.output, index_column=options.index_column)
++        if options.csv_output is not None and options.csv_output.resolve() in (options.input.resolve(), options.output.resolve()):
++            raise ValueError("CSV export must differ from input and PNG output")
++        data = plot_coverage(options.input, options.output, index_column=options.index_column)
++        if options.csv_output is not None:
++            options.csv_output.parent.mkdir(parents=True, exist_ok=True)
++            shutil.copyfile(options.input, options.csv_output)
++        print(f"mode={data.origin} final_unique_entries={data.counts[-1]} seed={data.seed}")
+     except (OSError, ValueError) as error:
+         parser.error(str(error))
+ 
+diff --git a/tests/test_educational_fixtures.py b/tests/test_educational_fixtures.py
+index 35faae2..019b279 100644
+--- a/tests/test_educational_fixtures.py
++++ b/tests/test_educational_fixtures.py
+@@ -6,6 +6,38 @@ from fuzzer.educational_fixtures import FIXTURE_IDS, run_fixture
+ 
+ 
+ class EducationalFixtureTests(unittest.TestCase):
++    def check_valid_control(self, fixture_id):
++        before = run_fixture(fixture_id, enabled=True)
++        for _ in range(3):
++            valid = run_fixture(fixture_id, enabled=True, fault=False)
++            self.assertFalse(valid.detected)
++            self.assertEqual(valid.diagnostic, "")
++            self.assertEqual(valid.fixture_id, fixture_id)
++            self.assertEqual(valid.origin, "synthetic_fixture")
++        self.assertEqual(run_fixture(fixture_id, enabled=True), before)
++
++    def test_intact_poison_no_false_positive(self):
++        self.check_valid_control("EDU001")
++
++    def test_exact_capacity_no_false_positive(self):
++        self.check_valid_control("EDU002")
++
++    def test_first_release_no_false_positive(self):
++        self.check_valid_control("EDU003")
++
++    def test_largest_nonoverflowing_product_no_false_positive(self):
++        self.check_valid_control("EDU004")
++
++    def test_balanced_resources_no_false_positive(self):
++        self.check_valid_control("EDU005")
++
++    def test_control_configuration_validation(self):
++        with self.assertRaises(ValueError):
++            run_fixture("EDU001", fault=False)
++        for invalid in (0, 1, None, "false"):
++            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
++                run_fixture("EDU001", enabled=True, fault=invalid)
++
+     def check_fixture(self, fixture_id, expected):
+         first = run_fixture(fixture_id, enabled=True)
+         self.assertEqual(first.fixture_id, fixture_id)

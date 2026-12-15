@@ -6,6 +6,38 @@ from fuzzer.educational_fixtures import FIXTURE_IDS, run_fixture
 
 
 class EducationalFixtureTests(unittest.TestCase):
+    def check_valid_control(self, fixture_id):
+        before = run_fixture(fixture_id, enabled=True)
+        for _ in range(3):
+            valid = run_fixture(fixture_id, enabled=True, fault=False)
+            self.assertFalse(valid.detected)
+            self.assertEqual(valid.diagnostic, "")
+            self.assertEqual(valid.fixture_id, fixture_id)
+            self.assertEqual(valid.origin, "synthetic_fixture")
+        self.assertEqual(run_fixture(fixture_id, enabled=True), before)
+
+    def test_intact_poison_no_false_positive(self):
+        self.check_valid_control("EDU001")
+
+    def test_exact_capacity_no_false_positive(self):
+        self.check_valid_control("EDU002")
+
+    def test_first_release_no_false_positive(self):
+        self.check_valid_control("EDU003")
+
+    def test_largest_nonoverflowing_product_no_false_positive(self):
+        self.check_valid_control("EDU004")
+
+    def test_balanced_resources_no_false_positive(self):
+        self.check_valid_control("EDU005")
+
+    def test_control_configuration_validation(self):
+        with self.assertRaises(ValueError):
+            run_fixture("EDU001", fault=False)
+        for invalid in (0, 1, None, "false"):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                run_fixture("EDU001", enabled=True, fault=invalid)
+
     def check_fixture(self, fixture_id, expected):
         first = run_fixture(fixture_id, enabled=True)
         self.assertEqual(first.fixture_id, fixture_id)
